@@ -231,6 +231,14 @@ def _course_slots_set(course):
             slots.add(norm)
     return slots
 
+def _enrolled_slots(enrollments, courses_by_id, student_id):
+    """Return every time slot already taken by the student's enrolled courses."""
+    slots = set()
+    for e in enrollments:
+        if e.get("student_id") == student_id and e.get("course_id") in courses_by_id:
+            slots |= _course_slots_set(courses_by_id[e["course_id"]])
+    return slots
+
 
 def search_best_schedules(
     data,
@@ -292,6 +300,8 @@ def search_best_schedules(
 
     courses_by_id = {c["course_id"]: c for c in data["courses"]}
     enrollments = data["enrollments"]
+    if student_id is not None:
+        blocked_slots |= _enrolled_slots(enrollments, courses_by_id, student_id)
 
     # 計算各課程剩餘名額（排除已額滿課程）
     enrolled_counts = {}
