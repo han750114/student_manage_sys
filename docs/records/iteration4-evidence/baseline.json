@@ -1,0 +1,15 @@
+{
+  "head": "44976a4838b19fb1dc50e700fb7dd185779ffa77",
+  "files": {
+    "modules/F7.py": "3c415b7515171f9b41aee24c6e1d900e1c8052f540efc5fff2086ebcbe040224",
+    "main.py": "65ff1353f5f69c7b289af89da565d92cc40a2e1530e40702384b8e18d28b76f4",
+    "tests/test_f7_enrolled.py": "31ba34bb31605a959d635ed4060e8f44e8c0f85614fcbb4ea1ce93ec8a0a5e14"
+  },
+  "data_sha256": {
+    "data\\activities.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "data\\classrooms.json": "6e344214ac069336aef4920e955b6126cddf050b674ce7739722cbc8bd98fbc7",
+    "data\\courses.json": "7a8042037a1ee44361fc08fc16064d332f70bee2f4a53b62f2d38765bd41dd11",
+    "data\\enrollments.json": "40f307cb72d1de0b15327600fb5463a168435970c9ee7b18f43078ebccea5fc1",
+    "data\\students.json": "36f6c8819076533cfe22645dede4312ea7063975b16e7f66431f521ad4b9073f"
+  }
+}

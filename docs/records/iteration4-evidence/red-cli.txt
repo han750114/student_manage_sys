@@ -1,0 +1,95 @@
+test_activity_constraints_accept_explicit_week_and_clocks (tests.test_f7_cli.F7CliTests.test_activity_constraints_accept_explicit_week_and_clocks) ... FAIL
+test_cancel_invalid_option_and_eof (tests.test_f7_cli.F7CliTests.test_cancel_invalid_option_and_eof) ... ok
+test_enrolled_required_is_retained_and_survives_restart (tests.test_f7_cli.F7CliTests.test_enrolled_required_is_retained_and_survives_restart) ... FAIL
+test_invalid_numbers_recover_to_search_menu (tests.test_f7_cli.F7CliTests.test_invalid_numbers_recover_to_search_menu) ... FAIL
+test_legacy_module_demo_runs_from_another_directory (tests.test_f7_cli.F7CliTests.test_legacy_module_demo_runs_from_another_directory) ... FAIL
+test_no_solution_reports_reason_and_excluded_courses (tests.test_f7_cli.F7CliTests.test_no_solution_reports_reason_and_excluded_courses) ... FAIL
+test_search_displays_ranked_complete_grid_without_saving (tests.test_f7_cli.F7CliTests.test_search_displays_ranked_complete_grid_without_saving) ... FAIL
+test_unknown_student_and_invalid_weight_preserve_files (tests.test_f7_cli.F7CliTests.test_unknown_student_and_invalid_weight_preserve_files) ... FAIL
+test_unrelated_activity_does_not_require_clocks (tests.test_f7_cli.F7CliTests.test_unrelated_activity_does_not_require_clocks) ... FAIL
+
+======================================================================
+FAIL: test_activity_constraints_accept_explicit_week_and_clocks (tests.test_f7_cli.F7CliTests.test_activity_constraints_accept_explicit_week_and_clocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 101, in test_activity_constraints_accept_explicit_week_and_clocks
+    self.assertIn('可行課表總數：', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '可行課表總數：' not found in '\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n無效選項。\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n無效選項。\n\n課程篩選與可行性檢查\n1. 候選課程篩選\n2. 單門課程可行性\n3. 指定課程清單學分檢查\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n'
+
+======================================================================
+FAIL: test_enrolled_required_is_retained_and_survives_restart (tests.test_f7_cli.F7CliTests.test_enrolled_required_is_retained_and_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 64, in test_enrolled_required_is_retained_and_survives_restart
+    self.assertIn('可行課表總數：1', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '可行課表總數：1' not found in '\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n無效選項。\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n'
+
+======================================================================
+FAIL: test_invalid_numbers_recover_to_search_menu (tests.test_f7_cli.F7CliTests.test_invalid_numbers_recover_to_search_menu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 74, in test_invalid_numbers_recover_to_search_menu
+    self.assertIn('請輸入整數', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '請輸入整數' not found in '\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n無效選項。\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n'
+
+======================================================================
+FAIL: test_legacy_module_demo_runs_from_another_directory (tests.test_f7_cli.F7CliTests.test_legacy_module_demo_runs_from_another_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 117, in test_legacy_module_demo_runs_from_another_directory
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import runpy,sys; sys.path.insert(0, sys.argv[1]); runpy.run_module("modules.F7", run_name="__main__")
+                                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 229, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 13, in <module>
+    from main import f7_demo
+ImportError: cannot import name 'f7_demo' from 'main' (C:\Users\shuha\OneDrive\Desktop\student_manage_sys\main.py)
+
+
+======================================================================
+FAIL: test_no_solution_reports_reason_and_excluded_courses (tests.test_f7_cli.F7CliTests.test_no_solution_reports_reason_and_excluded_courses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 70, in test_no_solution_reports_reason_and_excluded_courses
+    self.assertIn('無可行課表', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '無可行課表' not found in '\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n無效選項。\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n'
+
+======================================================================
+FAIL: test_search_displays_ranked_complete_grid_without_saving (tests.test_f7_cli.F7CliTests.test_search_displays_ranked_complete_grid_without_saving)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 50, in test_search_displays_ranked_complete_grid_without_saving
+    self.assertIn('最佳課表搜尋', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '最佳課表搜尋' not found in '\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n無效選項。\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n'
+
+======================================================================
+FAIL: test_unknown_student_and_invalid_weight_preserve_files (tests.test_f7_cli.F7CliTests.test_unknown_student_and_invalid_weight_preserve_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 80, in test_unknown_student_and_invalid_weight_preserve_files
+    self.assertIn('學生不存在', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '學生不存在' not found in '\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n無效選項。\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n'
+
+======================================================================
+FAIL: test_unrelated_activity_does_not_require_clocks (tests.test_f7_cli.F7CliTests.test_unrelated_activity_does_not_require_clocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 109, in test_unrelated_activity_does_not_require_clocks
+    self.assertIn('可行課表總數：', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '可行課表總數：' not found in '\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n無效選項。\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n無效選項。\n\n課程管理\n1. 新增\n2. 修改\n3. 刪除\n4. 查詢\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開\n'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.261s
+
+FAILED (failures=8)

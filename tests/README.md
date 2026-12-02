@@ -41,3 +41,27 @@ F4／F5 的選單、活動存檔／重啟／課表、失敗回復、教室篩選
 目前 data/ 有 20 門課程、15 名學生與 5 間教室，活動／選課清單為空；測試自行建立獨立測資。
 F4 已有 test_f4_simulation.py 的 10 項活動模擬；完整 F1～F6 驗收及組員 Review 仍待完成，不能只以測試數量判定全部功能完成。
 第 10 週起新增核心功能須先寫失敗測試，保存 TDD 過程。
+
+## Iteration 4：F7 驗證
+
+2026-12-02 本次驗證：新增 43 項測試，連同原有 test_f7_enrolled.py 的 1 項，共 44 項 F7 測試通過。
+標準探索共 279 項通過；使用 `-p '*test*.py'` 納入 storage_test.py 後，共 329 項通過。
+
+```powershell
+python -B -X utf8 -m unittest tests.test_f7 tests.test_f7_enrolled tests.test_f7_cli -v
+python -B -X utf8 -m unittest discover -s tests -v
+python -B -X utf8 -m unittest discover -s tests -p '*test*.py' -q
+```
+
+| 測試類別 | 方法數 | 涵蓋內容 |
+|---|---|---|
+| F7ValidationTests | 9 | 錯誤容器、非法課程／時段、選課關聯、學生學分、未知代號、矛盾限制、權重及直接函式錯誤 |
+| F7SearchTests | 14 | 完整課表、已選學分、有效上限、已選額滿必修、固定課衝突、無解、必修、名額、重複代號、空清單、結果上限、輸入不變與獨立枚舉比對 |
+| F7ActivityTests | 6 | 部分重疊、指定週、相鄰時間、取消／未參加、非法日期／缺少時間、固定課與活動衝突 |
+| F7ScoringTests | 5 | 公式精確值、權重改變排序、零／極大權重、星期日 c 節、拒絕覆寫衝堂 |
+| TestF7EnrolledCourses | 1 | 原有已選課衝堂回歸 |
+| F7CliTests | 9 | 主選單、完整課表、重啟後結果、無解、錯誤恢復、唯讀檔案比較、活動時間與獨立示範入口 |
+
+正常案例包含完整課表與加權推薦；邊界案例包含學分恰等上限、已選最後名額、0 筆候選、limit=0、星期日 c、相鄰活動；錯誤案例包含超額、衝堂、矛盾限制及非法資料。
+測資在記憶體或暫存資料夾建立；示範入口測試唯讀載入正式資料。
+完整過程與實際輸出見 [TDD 與整合紀錄](../docs/records/2026-12-02-iteration4-tdd-and-integration.md)。

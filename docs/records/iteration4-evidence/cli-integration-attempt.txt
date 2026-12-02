@@ -1,0 +1,23 @@
+test_activity_constraints_accept_explicit_week_and_clocks (tests.test_f7_cli.F7CliTests.test_activity_constraints_accept_explicit_week_and_clocks) ... FAIL
+test_cancel_invalid_option_and_eof (tests.test_f7_cli.F7CliTests.test_cancel_invalid_option_and_eof) ... ok
+test_enrolled_required_is_retained_and_survives_restart (tests.test_f7_cli.F7CliTests.test_enrolled_required_is_retained_and_survives_restart) ... ok
+test_invalid_numbers_recover_to_search_menu (tests.test_f7_cli.F7CliTests.test_invalid_numbers_recover_to_search_menu) ... ok
+test_legacy_module_demo_runs_from_another_directory (tests.test_f7_cli.F7CliTests.test_legacy_module_demo_runs_from_another_directory) ... ok
+test_no_solution_reports_reason_and_excluded_courses (tests.test_f7_cli.F7CliTests.test_no_solution_reports_reason_and_excluded_courses) ... ok
+test_search_displays_ranked_complete_grid_without_saving (tests.test_f7_cli.F7CliTests.test_search_displays_ranked_complete_grid_without_saving) ... ok
+test_unknown_student_and_invalid_weight_preserve_files (tests.test_f7_cli.F7CliTests.test_unknown_student_and_invalid_weight_preserve_files) ... ok
+test_unrelated_activity_does_not_require_clocks (tests.test_f7_cli.F7CliTests.test_unrelated_activity_does_not_require_clocks) ... ok
+
+======================================================================
+FAIL: test_activity_constraints_accept_explicit_week_and_clocks (tests.test_f7_cli.F7CliTests.test_activity_constraints_accept_explicit_week_and_clocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7_cli.py", line 101, in test_activity_constraints_accept_explicit_week_and_clocks
+    self.assertIn('可行課表總數：', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '可行課表總數：' not found in '\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n7. 最佳課表搜尋\n0. 離開\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n輸入錯誤：最低學分必須為正整數。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n無效選項。\n\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回\n\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n7. 最佳課表搜尋\n0. 離開\n'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.219s
+
+FAILED (failures=1)

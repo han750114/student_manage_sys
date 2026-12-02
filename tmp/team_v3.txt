@@ -1,0 +1,314 @@
+1 Normal 校園選課與課表規劃系統 
+3 Normal 系統需求設計規格書
+4 Normal Software Requirements Specification (SRS) 
+5 Normal Software Design Document (SDD) 
+11 Normal 陳書涵  114590451 t114590451@ntut.org.tw
+12 Normal 彭楚皓  115590043 t115590043@ntut.org.tw
+13 Normal 鄧玉璿  113590029 t113590029@ntut.org.tw
+14 Normal 蔡定緯  115590038 t115590038@ntut.org.tw
+15 Normal 阿木樂  113590030 t113590030@ntut.org.tw
+16 Normal               張庭沁  115590041 t115590041@ntut.org.tw 
+19 Normal Department of Computer Science & Information Engineering National Taipei University of Technology 
+20 Normal 2026/10/31
+23 Normal 目錄 (Table of Contents) 
+25 Normal  	i 
+26 Heading 1  1. 簡介 (Introduction) 
+29 Heading 2 1.1 目標 (Purpose) 
+31 Normal     本週在規範與說明校園選課與課表規劃系統之核心功能，主要目標為建立完善的 F2 多層次衝堂與選課檢查機制以全面檢核學生與教室時間衝突、活動衝突、學分及人數限制，並支援 F3 個人課表產生與連續空閒時段查詢以利統計每日上課節數與學分，同時提供 F4 校園活動與教室配置功能，藉此依據容量與時段需求篩選合適場地並共用時段衝突檢查機制。 
+33 Heading 2 1.2 系統名稱 (Identification) 
+36 Normal                      校園選課與課表規劃系統
+37 Normal        ( Campus Course Registration and Timetable Planning System）
+42 Heading 2 1.3 概觀 (Overview) 
+43 Normal     本系統主要由課程與學生資料管理、多層次衝堂與選課檢查、個人課表產生與空閒時段查詢，以及校園活動與教室配置等模組所組成。系統以課程、學生及教室等基本資料為基礎，透過各模組之間的資料整合，提供學生更有效率且便利的選課與課表規劃功能。在選課管理方面，系統會檢查學生欲選修的課程是否與已選課程或參與活動的時間重疊，並確認學分上限及課程剩餘名額等條件，避免選課衝突；在課表規劃方面，系統能將學生已選修的課程及參與活動轉換為每週課表，提供星期、節次及課程代號查詢，並統計每日上課節數、
+50 Heading 1 2 系統(System) 
+51 Heading 2 2.1 系統描述 (System Description) 
+52 Normal 本系統為「學生選課與校園規劃系統」，以 Python 開發命令列介面（Command-Line Interface，CLI），目標是整合課程與學生資料管理、選課限制檢查、個人課表、校園活動及移動路徑規劃，協助使用者管理課程資訊與安排校園生活。
+53 Normal 目前已串接課程與學生資料的新增、修改、刪除及查詢，以及 JSON 資料載入與存檔。選課衝突檢查、課表與空閒查詢、活動配置、課程篩選、最佳課表搜尋及校園路徑等功能仍待開發與整合。
+54 Normal 本系統採模組化設計，依目前程式分工，可分為使用者互動、核心功能、資料驗證、資料存取及資料儲存五個部分。main.py 負責選單、輸入處理與結果顯示；modules/ 中的函式負責資料管理、驗證及存取；data/ 保存 JSON 資料。
+55 Normal 核心函式透過參數接收資料並回傳處理結果，不依賴互動輸入，也不使用全域變數傳遞系統資料，以利各模組獨立測試及後續整合。
+56 Heading 3 2.1.1 使用案例模型(Use Case Model) 
+57 Normal     本週新增及規劃的 F2、F3 與 F4 功能，將使用案例分為選課與衝堂檢查、個人課表管理和校園活動與教室配置三部分，如圖一所示。圖中學生負責進行課程選修、衝堂檢查及個人課表查詢；活動管理員負責校園活動管理與教室配置。上述角色代表系統中的操作職責，可由同一位使用者擔任。目前系統尚未實作帳號登入及角色權限控制，且 F4 仍處於需求分析與介面設計階段。
+58 Normal 
+59 Normal 圖一、校園選課與課表規劃系統使用案例圖 
+60 Normal 主要成功流程（Main Success Scenario）
+61 Heading 3 F2：學生選課與衝堂檢查
+62 Normal 學生在主選單選擇「選課管理」。
+63 Normal 學生選擇「加選課程」。
+64 Normal 系統要求輸入學生學號及欲加選的課程代號。
+65 Normal 系統解析輸入資料，確認學生及課程代號存在，且輸入格式正確。
+66 Normal 系統讀取學生目前已選修的課程資料，並取得欲加選課程的學分、上課時段及人數上限等資訊。
+67 Normal 系統依序檢查欲加選課程是否與學生已選課程發生時間衝突、是否超過學生學分上限，以及課程是否已額滿。
+68 Normal 系統彙整所有檢查結果，確認是否存在任何選課限制或衝突。
+69 Normal 若所有條件皆符合，系統將課程加入學生的選課紀錄，並更新相關資料。
+70 Normal 系統顯示「選課成功！」及加選課程的相關資訊。
+71 Normal 系統返回選課管理選單。
+72 Normal    F3：個人課表產生與空閒時段查詢
+73 Normal 學生在主選單選擇「個人課表管理」。
+74 Normal 學生選擇「查詢個人課表」。
+75 Normal 系統要求輸入學生學號。
+76 Normal 系統解析輸入資料，確認學生學號存在，並讀取該學生已選修的課程及相關活動資料。
+77 Normal 系統依據課程與活動的星期、節次等資訊，建立每週二維課表。
+78 Normal 系統將學生已選修的課程及參與活動，依照對應時段填入課表；若同一課程每週有多個上課時段，則分別填入所有對應位置。
+79 Normal 系統顯示完整的個人每週課表，包含星期一至星期日及各節次的課程與活動安排。
+80 Normal 學生可選擇依星期、節次或課程代號查詢指定課程，也可查詢指定時間範圍內的連續空閒時段。
+81 Normal 系統依照查詢條件整理資料，並統計每日上課節數、每週總學分及空堂數。
+82 Normal 系統顯示查詢結果及統計資訊，並返回個人課表管理選單。
+83 Normal 
+85 Normal 
+86 Normal  圖二、系統架構圖 
+88 Normal 各部分的職責如下：
+89 Normal 系統啟動時會載入五份 JSON 資料並進行驗證。若發現載入或驗證錯誤，會顯示原因並停止進入操作選單，保留原始檔案。執行新增、修改、刪除或加選時，先由核心函式檢查並產生操作結果，待存檔成功後才更新記憶體中的資料；檢查或存檔失敗時，不套用本次變更。
+90 Normal 選課關係以 enrollments.json 為主要來源，學生已選課程、總學分及課程剩餘名額均由選課紀錄推算，避免在不同資料中重複維護。選課功能區分「只檢查」與「加選並存檔」：前者僅顯示檢查結果，後者須通過全部檢查後才新增選課紀錄並儲存。
+91 Normal 個人課表沿用既有課程與選課資料，將同一課程的所有上課時段填入每週課表。若需納入活動，須提供查詢週與各節次的實際起訖時間，使活動僅顯示於適用週次。連續空閒時段依指定星期及節次範圍逐日查詢，不將不同日期的空閒時段串接；目前空堂統計計算每日第一堂至最後一堂課之間未被課程或活動占用的節次。上述定義仍須納入團隊規格確認。
+92 Normal Iteration 2 已有 F2、F3 的程式與 CLI 串接；功能驗收仍須依實際測試及非原開發者的 Code Review 紀錄確認。activities.py 與 course_filter.py 目前為介面及功能規劃，後續將於 Iteration 3 擴充活動管理、教室配置與多條件課程篩選，再逐步整合最佳課表搜尋、演算法比較、校園移動路徑及動態重新規劃。
+93 Heading 1 3. 軟體設計(Software Design) 
+94 Heading 2 3.1 函式功能介面(Functionality Interface) 
+95 Heading 2 —------------------------------------------------------------------------------
+96 Heading 2 F2函式名稱:check_enrollment()
+97 Normal 功能:檢查指定學生加選指定課程時的所有選課限制與時間衝突
+98 Normal 輸入:學生 ID student_id、課程 ID course_id、系統資料字典 data、節次時間對照字典 period_times
+99 Normal 輸出:包含執行結果與詳細資料的字典
+100 Normal 前置條件:data 需包含 students、courses、enrollments、activities 等基礎系統資料結構
+101 Normal 處理規則:驗證系統與輸入 ID 是否有效；計算目前與加選後學分、剩餘名額；比對學生既有選課/活動與教室排課/活動的時間衝突，並依時間與類型排序衝突紀錄；最終若無任何錯誤訊息則 ok 為 True
+102 Normal Function:
+103 Normal def check_enrollment(student_id, course_id, data, period_times=None):
+104 Normal     """Return {ok, data, errors} with every enrollment restriction.
+106 Normal     data contains conflicts, current_credits, future_credits, max_credits and
+107 Normal     remaining_seats. Invalid snapshots return data=None. Checks never add a
+108 Normal     selection. Scheduled dated activities require explicit period clock times.
+109 Normal     """
+110 Normal     pass
+111 Normal 使用範例:
+112 Normal data = {
+113 Normal     "students": [{"student_id": "S001", "max_credits": 25}],
+114 Normal     "courses": [{"course_id": "CS101", "name": "Python程式設計", "credits": 3, "capacity": 60, "classroom": "A101", "time_slots": [[1, 2]]}],
+115 Normal     "enrollments": [],
+116 Normal     "activities": []
+117 Normal }
+118 Normal result = check_enrollment("S001", "CS101", data)
+119 Normal print(result) # 預期 : {"ok": True, "data": {"conflicts": [], "current_credits": 0, "future_credits": 3, "max_credits": 25, "remaining_seats": 60}, "errors": []}
+120 Heading 2 —------------------------------------------------------------------------------
+121 Normal F2函式名稱:add_enrollment()
+122 Normal 功能:執行完整選課檢查後，若通過驗證則回傳新增該筆選課紀錄後的新選課列表
+123 Normal 輸入:學生 ID student_id、課程 ID course_id、系統資料字典 data、節次時間對照字典 period_times
+124 Normal 輸出:包含執行結果與最新選課列表的字典
+125 Normal 前置條件:check_enrollment() 檢查必須回傳 ok: True
+126 Normal 處理規則:先呼叫 check_enrollment 進行校驗；驗證失敗則直接回傳錯誤資訊；驗證成功則深拷貝現有選課紀錄並加入新的 {student_id, course_id} 組合
+127 Normal Function:
+128 Normal def add_enrollment(student_id, course_id, data, period_times=None):
+129 Normal     """Return a new enrollment list after all checks; caller persists before commit."""
+130 Normal     pass
+131 Normal 使用範例:
+132 Normal data = {
+133 Normal     "students": [{"student_id": "S001", "max_credits": 25}],
+134 Normal     "courses": [{"course_id": "CS101", "credits": 3, "capacity": 60, "classroom": "A101", "time_slots": [[1, 2]]}],
+135 Normal     "enrollments": [],
+136 Normal     "activities": []
+137 Normal }
+138 Normal result = add_enrollment("S001", "CS101", data)
+139 Normal print(result) # 預期 : {"ok": True, "data": [{"student_id": "S001", "course_id": "CS101"}], "errors": []}
+140 Heading 2 —------------------------------------------------------------------------------
+141 Normal F2函式名稱:CourseChecker.check_course_selection()
+142 Normal 功能:提供二元組 (bool, str) 格式的選課檢查適配介面，便於舊版系統或前端格式化輸出錯誤與統計訊息
+143 Normal 輸入:學生 ID student_id、目標課程 ID target_course_id
+144 Normal 輸出:包含檢查是否成功及文字說明訊息的二元組
+145 Normal 前置條件:F2CourseChecker 實例已成功載入學生、課程、教室與選課資料
+146 Normal 處理規則:呼叫 check_enrollment；若通過則回傳 (True, "檢查通過...")；若失敗則將所有衝突原因及學分統計資訊組合成多行文字訊息回傳 (False, "學生:...\n衝突1:...")
+147 Normal Function:
+148 Normal class F2CourseChecker:
+149 Normal     """Tuple-returning adapter; explicit enrollments replace legacy embedded fields."""
+151 Normal     def __init__(self, students_data, courses_data, classrooms_data, enrollments_data,
+152 Normal                  activities_data=None, period_times=None):
+153 Normal         pass
+155 Normal     def check_course_selection(self, student_id, target_course_id):
+156 Normal         """Return (allowed, message); successful checks do not enroll or save."""
+157 Normal         pass
+158 Normal 使用範例:
+159 Normal checker = F2CourseChecker(
+160 Normal     students_data=[{"student_id": "S001", "max_credits": 25}],
+161 Normal     courses_data=[{"course_id": "CS101", "credits": 3, "capacity": 60, "classroom": "A101", "time_slots": [[1, 2]]}],
+162 Normal     classrooms_data=[],
+163 Normal     enrollments_data=[]
+164 Normal )
+165 Normal allowed, msg = checker.check_course_selection("S001", "CS101")
+166 Normal print(allowed, msg) # 預期 : (True, '檢查通過，尚未加選或存檔。')
+167 Heading 2 —------------------------------------------------------------------------------
+168 Normal F3函式名稱:build_timetable()
+169 Normal 功能:產生指定學生的每週二維課表
+170 Normal 輸入:學號 student_id、系統資料 data（含 students、courses、enrollments）、查詢週起始日 week_start（保留給活動，目前未啟用）
+171 Normal 輸出:包含結果與錯誤訊息的字典；data 為 12×7 課表，有課的格子為 {"kind": "course", "id", "name"}
+172 Normal 前置條件:data 為已載入的系統資料
+173 Normal 處理規則:已選課程由 enrollments 推算；學號不存在則回傳錯誤；課程不存在或時段不合法則記錄錯誤並略過；同一格已有課程時不覆蓋並記錄時段衝突；不修改傳入資料
+174 Normal Function:
+175 Normal def build_timetable(student_id, data, week_start=None): 產生個人課表
+176 Normal Parameters: student_id: 學號（str） data: 系統資料（dict） week_start: 查詢週起始日（str，可省略）
+177 Normal Returns: dict: 包含執行結果、課表與錯誤訊息
+178 Normal 使用範例
+179 Normal result = build_timetable("S001", data)
+180 Normal print(result["ok"]) # 預期：True
+181 Heading 2 —------------------------------------------------------------------------------
+182 Normal F3函式名稱:get_cell()
+183 Normal 功能:依星期與節次查詢課表中的某一格
+184 Normal 輸入:課表 timetable、星期 day、節次 period
+185 Normal 輸出:包含結果與錯誤訊息的字典；data 為該格內容，空堂為 None
+186 Normal 前置條件:timetable 由 build_timetable() 產生
+187 Normal 處理規則:星期須為 1～7、節次須為 1～9、a、b、c，不合法時回傳錯誤
+188 Normal Function:
+189 Normal def get_cell(timetable, day, period): 查詢單一時段
+190 Normal Parameters: timetable: 課表（list） day: 星期（int） period: 節次（str）
+191 Normal Returns: dict: 包含執行結果、該格內容與錯誤訊息
+192 Normal 使用範例
+193 Normal result = get_cell(timetable, 1, "3")
+194 Normal print(result["data"]["id"]) # 預期："CS101"
+195 Heading 2 —------------------------------------------------------------------------------
+196 Normal F3函式名稱:get_day()
+197 Normal 功能:依星期查詢當天所有有課的節次
+198 Normal 輸入:課表 timetable、星期 day
+199 Normal 輸出:包含結果與錯誤訊息的字典；data 為 [(節次, 課程內容), ...]，依節次排序
+200 Normal 前置條件:timetable 由 build_timetable() 產生
+201 Normal 處理規則:星期不合法時回傳錯誤
+202 Normal Function:
+203 Normal def get_day(timetable, day): 查詢某一天的課程
+204 Normal Parameters: timetable: 課表（list） day: 星期（int）
+205 Normal Returns: dict: 包含執行結果、當天課程與錯誤訊息
+206 Normal 使用範例
+207 Normal result = get_day(timetable, 1)
+208 Normal print([p for p, c in result["data"]]) # 預期：["3", "4", "5", "6", "a"]
+209 Heading 2 —------------------------------------------------------------------------------
+210 Normal F3函式名稱:find_course_slots()
+211 Normal 功能:依課程代號查詢該課程的所有上課時段
+212 Normal 輸入:課表 timetable、課程代號 course_id
+213 Normal 輸出:包含結果與錯誤訊息的字典；data 為 [(星期, 節次), ...]，依星期再依節次排序
+214 Normal 前置條件:timetable 由 build_timetable() 產生
+215 Normal 處理規則:每週上課多次的課程，所有時段皆列出；找不到時回傳空串列
+216 Normal Function:
+217 Normal def find_course_slots(timetable, course_id): 依課程代號查詢時段
+218 Normal Parameters: timetable: 課表（list） course_id: 課程代號（str）
+219 Normal Returns: dict: 包含執行結果、時段列表與錯誤訊息
+220 Normal 使用範例
+221 Normal result = find_course_slots(timetable, "CS111")
+222 Normal print(result["data"]) # 預期：[(1, "a"), (3, "a")]
+223 Heading 2 —------------------------------------------------------------------------------
+224 Normal F3函式名稱:find_free_slots()
+225 Normal 功能:查詢指定範圍內的連續空閒時段
+226 Normal 輸入:課表 timetable、查詢條件 query（皆可省略）：days 星期串列（預設 1～7）、start_period／end_period 節次範圍（預設 1～c）、min_length 最少連續節數（預設 1）
+227 Normal 輸出:包含結果與錯誤訊息的字典；data 為 [{"day", "start", "end", "length"}, ...]
+228 Normal 前置條件:timetable 由 build_timetable() 產生
+229 Normal 處理規則:每天分開計算，可一次查詢多天（跨日查詢）；延伸到最後一節的空堂也會列出；星期或節次不合法、開始節次晚於結束節次、min_length 小於 1 時回傳錯誤
+230 Normal Function:
+231 Normal def find_free_slots(timetable, query=None): 查詢連續空堂
+232 Normal Parameters: timetable: 課表（list） query: 查詢條件（dict，可省略）
+233 Normal Returns: dict: 包含執行結果、空堂列表與錯誤訊息
+234 Normal 使用範例
+235 Normal result = find_free_slots(timetable, {"days": [1], "min_length": 3})
+236 Normal print(result["data"]) # 預期：[{"day": 1, "start": "7", "end": "9", "length": 3}]
+237 Heading 2 —------------------------------------------------------------------------------
+238 Normal F3函式名稱:summarize_timetable()
+239 Normal 功能:統計每日上課節數、每週總學分及每日空堂數
+240 Normal 輸入:學號 student_id、系統資料 data、課表 timetable
+241 Normal 輸出:包含結果與錯誤訊息的字典；data 含 periods_per_day、total_periods、weekly_credits、gaps_per_day
+242 Normal 前置條件:timetable 由 build_timetable() 產生
+243 Normal 處理規則:學分以課程計算，同一課程每週上課多次只計一次；空堂暫定為當天第一節課與最後一節課之間的空堂（待團隊確認）
+244 Normal Function:
+245 Normal def summarize_timetable(student_id, data, timetable): 課表統計
+246 Normal Parameters: student_id: 學號（str） data: 系統資料（dict） timetable: 課表（list）
+247 Normal Returns: dict: 包含執行結果、統計資料與錯誤訊息
+248 Normal 使用範例
+249 Normal result = summarize_timetable("S001", data, timetable)
+250 Normal print(result["data"]["weekly_credits"]) # 預期：8
+254 Heading 2 3.2 測試案例設計(Test case design) 
+256 Normal 【F3 個人課表與空閒時段查詢】測試案例（tests/test_timetable.py，共 16 項：正常 7、邊界 4、錯誤 5）
+257 Normal 測試資料：S001 選修 CS101（星期一第 3、4 節）、CS102（星期一第 5、6 節）、CS111（星期一及星期三第 a 節）；S002 未選課。
+259 Normal 測試編號	測試類型	測試情境	預期結果
+260 Normal TC-F3-01	正常	建立空課表	12 節次 × 7 天；修改一格只影響該格
+261 Normal TC-F3-02	正常	同一天多門課程：查詢 S001 星期一	第 3、4、5、6、a 節有課
+262 Normal TC-F3-03	正常	同一課程每週多次：查詢 CS111	(星期一, a)、(星期三, a)
+263 Normal TC-F3-04	正常	依星期與節次查詢	星期一第 3 節為 CS101；星期二第 3 節為空堂
+264 Normal TC-F3-05	正常	連續三節空堂：星期一、至少 3 節	第 7～9 節
+265 Normal TC-F3-06	正常	跨日查詢：星期一與星期三、第 8～c 節	共 4 段：兩天各為 8～9、b～c
+266 Normal TC-F3-07	正常	課表統計	星期一 5 節、星期三 1 節；每週 8 學分；星期一空堂 3 節
+267 Normal TC-F3-08	邊界	節次與星期的合法邊界	節次 1、c 及星期 1、7 合法；"d"、0、8、True 等回傳 None
+268 Normal TC-F3-09	邊界	空堂延伸到最後一節：星期日 a～c、至少 3 節	列出 a～c，共 3 節
+269 Normal TC-F3-10	邊界	學生沒有選課（S002）	課表全空；學分為 0
+270 Normal TC-F3-11	邊界	重複的選課紀錄	只計算一次，學分仍為 8
+271 Normal TC-F3-12	錯誤	學號不存在	ok=False；錯誤「學生不存在」
+272 Normal TC-F3-13	錯誤／衝突	課程不存在＋時段衝突	列出 2 個錯誤；原課程 CS101 不被覆蓋
+273 Normal TC-F3-14	錯誤	無效查詢條件（開始晚於結束、min_length=0、星期 8、節次 z）	ok=False；data 為 None
+274 Normal TC-F3-15	錯誤	查詢不存在的星期或節次	ok=False
+275 Normal TC-F3-16	錯誤預防	產生課表後檢查傳入資料	傳入資料前後相同，未被修改
+277 Normal 執行結果：python3 -m unittest discover -s tests -v → Ran 51 tests, OK（含 F1 既有 35 項）
+279 Heading 2 3.3 專案審查 (Iteration Review 1) 
+280 Heading 1 本次 Iteration 完成哪些工作？（Completed Work）
+281 Heading 1 延續 F1 的課程、學生、教室及選課資料，將 F2、F3 接入既有系統，未另外建立獨立資料來源。
+282 Heading 1 實作 F2 多層次衝堂與選課檢查，包含重複選課、學生衝堂、教室衝堂、課程與活動衝突，以及學分上限與課程人數限制。
+283 Heading 1 實作檢查結果彙整，一次列出各項選課限制問題，並將時間衝突依星期及節次排序。
+284 Heading 1 在命令列介面加入「只檢查」及「加選並存檔」，檢查通過後才允許加選，並於存檔成功後更新記憶體資料。
+285 Heading 1 實作 F3 每週 12 節 × 7 天的個人課表，支援依星期、節次及課程代號查詢，並顯示同一課程的所有上課時段。
+286 Heading 1 實作指定星期及節次範圍內的連續空閒時段查詢，以及每日上課節數、每週總學分與每日課間空堂數統計。
+287 Heading 1 建立共用時間處理模組，統一節次排序、日期與時間驗證及時間重疊判斷，並支援將既有活動資料加入適用週次的課表。
+288 Heading 1 哪些工作尚未完成？（Incomplete Work）
+289 Heading 1 F2、F3 的本次測試總數、案例分類、執行結果及缺陷修正狀態，仍須彙整為正式紀錄。
+290 Heading 1 非原開發者的組員 Code Review、修正追蹤及 Iteration 2 正式驗收紀錄仍待確認。
+291 Heading 1 跨日空閒查詢、課間空堂統計、活動日期及節次實際時間等共用規則，仍須完成團隊確認與文件同步。
+292 Heading 1 F4 活動管理與教室配置、F5 多條件課程篩選目前仍為規劃介面，完整功能待後續開發；F4 需求與介面草案仍須進一步確認。
+293 Heading 1 F6 的完整資料儲存與系統測試要求，以及 F1～F6 整體整合驗收尚待完成；須確認至少 30 項自動化案例，正常、邊界及錯誤／衝突案例各至少 10 項。
+294 Heading 1 F7～F11 的最佳課表搜尋、演算法比較、校園路徑、動態事件與品質改善工作，依後續迭代規劃進行。
+295 Heading 1 本次 Iteration 遇到哪些問題？（Problems）
+296 Heading 1 時間表示方式不同： 課程以星期及節次表示，活動則使用實際日期與時間，整合時需要明確的節次起訖時間，不能直接視為相同格式。
+297 Heading 1 選課檢查需要同時保留多項問題： 同一次加選可能同時涉及衝堂、額滿與超過學分上限，若只回報第一項問題，使用者便無法一次掌握所有限制。
+298 Heading 1 課表與空堂定義需要一致： 多日查詢是否串接、上課前後是否計入空堂，以及活動如何影響空閒統計，均會影響輸出與驗收結果。目前程式逐日查詢連續空閒時段，空堂統計則採每日第一堂至最後一堂課之間未被占用的節次，仍須由團隊確認。
+299 Heading 1 活動資料與完整活動功能容易混淆： F2、F3 已能使用既有活動資料進行檢查與課表顯示，但不代表 F4 的新增、修改、取消及教室配置功能已完成。
+300 Heading 1 實作、測試與文件進度需要分開記錄： 部分舊文件仍將 F2、F3 列為尚未實作，容易與目前程式不一致；已有程式也不能直接代表已通過測試或正式驗收。
+301 Heading 1 下一次 Iteration 如何改善？（Improvements）
+302 Heading 1 同步更新需求、資料格式、模組介面與 README，分別標示已實作、已測試及待驗收狀態。
+303 Heading 1 彙整並補足 F2、F3 的正常、邊界及錯誤／衝突案例，特別驗證多項限制同時發生、節次排序、學分恰達上限、課程額滿、連續三節空堂及跨日查詢。
+304 Heading 1 安排非原開發者交叉 Code Review，保留實際審查意見、修正內容與重新驗證結果。
+305 Heading 1 在實作依賴功能前，確認空堂定義、查詢週、節次實際時間及活動規則，並讓 F2、F3、F4 共用一致的時間處理方式。
+306 Heading 1 依 Iteration 3 規劃開發 F4、F5，完成 F6 剩餘工作，並執行 F1～F6 整合與回歸測試。
+307 Heading 1 每次整合前執行自動化測試，記錄實際命令、案例數及結果；資料存取測試使用暫存目錄或獨立測試資料，避免覆寫正式資料。
+309 Heading 1 4. 專案管理(Project Management) 
+310 Heading 2 4.1 工作分解表（Work Breakdown Structure）
+311 Normal 本次 Iteration 2 延續 Iteration 1 的課程、學生及教室資料管理功能，增加 F2 多層次衝堂與選課檢查，以及 F3 個人課表產生與空閒時段查詢，並開始 F4 校園活動與教室配置的需求分析及介面設計。各功能沿用既有資料與模組，整合為可執行系統 v2。
+312 Heading 3 1. 需求分析
+313 Normal Use Case 分析： 分析學生加選課程、查看衝突原因、產生個人課表及查詢空閒時段的使用情境，更新 Use Case Diagram 與 Use Case Description。預估工作量：1 人天。負責人：彭楚皓、鄧玉璿。
+314 Normal F2 需求規格： 定義學生衝堂、教室衝堂、活動衝突、學分上限及課程人數限制，明訂一次列出所有問題及依星期、節次排序的驗收條件，產出 F2 需求規格。預估工作量：1 人天。負責人：彭楚皓。
+315 Normal F3 需求規格： 定義個人課表、星期／節次／課程查詢、連續空閒時段及統計功能，整理跨日查詢、空堂計算範圍與活動顯示方式等待確認事項，產出 F3 需求規格及待確認清單。預估工作量：1 人天。負責人：鄧玉璿、陳書涵。
+316 Normal F4 前期需求分析： 分析活動資料、參加者、活動時段及教室配置需求，整理與 F2、F3 共用的資料及時間規則，產出 F4 需求草案與跨模組議題清單。預估工作量：1 人天。負責人：鄧玉璿、阿木樂。
+317 Heading 3 2. 功能設計
+318 Normal 系統架構與整合設計： 規劃 CLI、既有資料管理、衝突檢查及課表模組之間的呼叫關係，沿用 F1 資料來源，產出更新後的系統架構圖與整合流程。預估工作量：1 人天。負責人：陳書涵。
+319 Normal 共用時間與衝突判斷設計： 設計星期、節次排序、時間重疊判斷及衝突結果格式，供 F2、F3 與後續 F4 共用，產出共用函式設計文件。預估工作量：1 人天。負責人：彭楚皓、阿木樂。
+320 Normal F2／F3 模組介面設計： 定義選課檢查、課表產生、空閒查詢及統計功能的輸入、輸出、錯誤處理與驗收條件；選課、學分及人數資訊由既有選課紀錄推導，產出模組介面文件。預估工作量：1 人天。負責人：陳書涵、彭楚皓、鄧玉璿。
+321 Normal F4 介面草案： 規劃活動與教室配置資料如何提供給衝突檢查及課表模組，標示尚待確認的日期、節次實際時間及活動狀態規則，產出 F4 介面設計草案。預估工作量：1 人天。負責人：鄧玉璿、張庭沁。
+322 Heading 3 3. 功能實作
+323 Normal F2 多層次衝堂與選課檢查： 實作學生、教室及活動衝突檢查，以及學分、人數限制檢查；一次彙整所有問題並依星期與節次排序，檢查失敗時保留原資料，產出 F2 模組。預估工作量：3 人天。負責人：彭楚皓；協作者：阿木樂。
+324 Normal F3 個人課表產生與查詢： 建立星期一至星期日、每日 12 節的二維課表，正確顯示同一課程的所有上課時段，並支援依星期、節次及課程代號查詢；活動依確認後的規則加入適用週次，產出課表與查詢模組。預估工作量：2 人天。負責人：鄧玉璿。
+325 Normal F3 空閒時段與統計： 依確認後的規格實作指定範圍內的連續空閒時段查詢、每日上課節數、每週總學分及空堂數統計，產出空閒查詢與統計功能。預估工作量：2 人天。負責人：鄧玉璿；協作者：阿木樂。
+326 Normal CLI 與資料整合： 將 F2、F3 接入既有命令列介面，串接共用資料及既有儲存功能，確認查詢與操作結果一致，產出可執行系統 v2 及操作說明。預估工作量：2 人天。負責人：陳書涵、張庭沁。
+327 Heading 3 4. 功能測試與迭代檢討
+328 Normal 單元測試： 設計正常、邊界及錯誤／衝突案例，涵蓋多項衝突同時發生、學分恰達上限、課程額滿、非法代號、連續三節空堂、跨日查詢及同一天多門課程等情境，產出自動化測試與實際測試結果。預估工作量：2 人天。負責人：蔡定緯、張庭沁。
+329 Normal 整合與回歸測試： 驗證「讀取既有資料 → 選課檢查 → 更新選課紀錄 → 產生課表 → 查詢空閒時段」流程，並確認 F1 原有功能未因整合失效，產出整合測試結果及缺陷追蹤紀錄。預估工作量：1 人天。負責人：蔡定緯、張庭沁；協作者：陳書涵。
+330 Normal Code Review： 由非原開發者檢查核心模組的函式介面、資料一致性、衝突彙整、節次排序與錯誤處理，並追蹤修正結果，產出 Code Review 紀錄。預估工作量：1 人天。負責人：全體成員；由蔡定緯協調交叉審查。
+331 Normal Iteration Review 2： 彙整 F2、F3 的驗收結果、未解缺陷、F4 前期設計成果及下一次迭代工作，整理各成員的模組說明、測試結果與實際 AI 協作紀錄，產出 Iteration Review 2。預估工作量：1 人天。負責人：陳書涵；協作者：全體成員。
+333 Normal 
+349 Normal 出席情況
+355 Normal 
+359 Heading 2 4.2 版本控管(Vesrion Control) 
+360 Normal Git Repository 
+361 Normal 
+362 Normal 
+363 Heading 1 Glossary 
+364 Normal  無
+366 Heading 1 References 
+367 Normal  無
+T0 (9) 部分|對應檔案|主要職責
+使用者互動與操作協調|main.py|顯示選單、取得輸入、呼叫核心函式及呈現操作結果，整合資料管理、選課檢查、加選、課表與空閒查詢。
+課程與學生資料管理（F1）|modules/management.py|執行課程與學生資料的新增、修改、刪除與查詢，回傳成功狀態、資料及錯誤訊息。
+T1 (7) 學號/姓名|職位|角色|階段工作
+114590451
+陳書涵|組長|專案經理與系統整合負責人
+ |進度、資料格式、函式介面、Git、系統架構與整合
+115590043
+彭楚皓|組員|課程規劃與演算法負責人|F2、F5，後續 F7、F8
+T2 (7) |10/30|請假原因
+陳書涵|V|
+張庭沁|V|

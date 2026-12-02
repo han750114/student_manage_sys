@@ -1,0 +1,427 @@
+test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) ... 
+  test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='credits', value=0) ... FAIL
+  test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='credits', value=True) ... FAIL
+  test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='name', value='') ... FAIL
+  test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[]) ... FAIL
+  test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[[8, 'z']]) ... FAIL
+  test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[[True, '1']]) ... FAIL
+  test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[[1, []]]) ... FAIL
+  test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[[1, '2'], (1, '2')]) ... FAIL
+test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) ... 
+  test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) (records=[{}]) ... FAIL
+  test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) (records=[{'student_id': 'S1', 'course_id': 'missing'}]) ... FAIL
+  test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) (records=[{'student_id': 'S1', 'course_id': 'A'}, {'student_id': 'S1', 'course_id': 'A'}]) ... FAIL
+  test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) (records=[{'student_id': [], 'course_id': 'A'}]) ... FAIL
+test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) ... 
+  test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) (kwargs={'preferences': {'unknown': 1}}) ... FAIL
+  test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) (kwargs={'limit': -1}) ... FAIL
+  test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) (kwargs={'limit': True}) ... FAIL
+  test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) (kwargs={'limit': '5'}) ... FAIL
+test_bad_student_credit_limit_is_reported (tests.test_f7.F7ValidationTests.test_bad_student_credit_limit_is_reported) ... ERROR
+test_direct_scoring_and_grid_reject_invalid_courses (tests.test_f7.F7ValidationTests.test_direct_scoring_and_grid_reject_invalid_courses) ... 
+  test_direct_scoring_and_grid_reject_invalid_courses (tests.test_f7.F7ValidationTests.test_direct_scoring_and_grid_reject_invalid_courses) (function='score_schedule') ... FAIL
+  test_direct_scoring_and_grid_reject_invalid_courses (tests.test_f7.F7ValidationTests.test_direct_scoring_and_grid_reject_invalid_courses) (function='render_weekly_grid') ... FAIL
+test_direct_scoring_rejects_invalid_weights (tests.test_f7.F7ValidationTests.test_direct_scoring_rejects_invalid_weights) ... FAIL
+test_nonfinite_and_invalid_weights_are_rejected (tests.test_f7.F7ValidationTests.test_nonfinite_and_invalid_weights_are_rejected) ... 
+  test_nonfinite_and_invalid_weights_are_rejected (tests.test_f7.F7ValidationTests.test_nonfinite_and_invalid_weights_are_rejected) (value=nan) ... FAIL
+  test_nonfinite_and_invalid_weights_are_rejected (tests.test_f7.F7ValidationTests.test_nonfinite_and_invalid_weights_are_rejected) (value=inf) ... FAIL
+test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) ... 
+  test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='required_course_ids', value=123) ... ERROR
+  test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='required_course_ids', value=True) ... ERROR
+  test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='required_course_ids', value='A') ... FAIL
+  test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='required_course_ids', value={'A': 1}) ... FAIL
+  test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='candidate_course_ids', value=123) ... ERROR
+  test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='candidate_course_ids', value=True) ... ERROR
+  test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='candidate_course_ids', value='A') ... FAIL
+  test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='candidate_course_ids', value={'A': 1}) ... FAIL
+test_unknown_ids_and_contradictory_bounds_are_reported (tests.test_f7.F7ValidationTests.test_unknown_ids_and_contradictory_bounds_are_reported) ... ok
+
+======================================================================
+ERROR: test_bad_student_credit_limit_is_reported (tests.test_f7.F7ValidationTests.test_bad_student_credit_limit_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 56, in test_bad_student_credit_limit_is_reported
+    self.assert_rejected(data, student_id='S1')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 23, in assert_rejected
+    result = search_best_schedules(make_data() if data is None else data, **kwargs)
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 351, in search_best_schedules
+    if effective_max_credits is not None and req_credits > effective_max_credits:
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>' not supported between instances of 'int' and 'str'
+
+======================================================================
+ERROR: test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='required_course_ids', value=123)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 31, in test_request_identifiers_reject_wrong_containers
+    self.assert_rejected(**{key: value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 23, in assert_rejected
+    result = search_best_schedules(make_data() if data is None else data, **kwargs)
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 261, in search_best_schedules
+    errors = validate_search_request(
+        data=data,
+    ...<7 lines>...
+        student_id=student_id,
+    )
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 76, in validate_search_request
+    req_ids = [] if required_course_ids is None else list(required_course_ids)
+                                                     ~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not iterable
+
+======================================================================
+ERROR: test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='required_course_ids', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 31, in test_request_identifiers_reject_wrong_containers
+    self.assert_rejected(**{key: value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 23, in assert_rejected
+    result = search_best_schedules(make_data() if data is None else data, **kwargs)
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 261, in search_best_schedules
+    errors = validate_search_request(
+        data=data,
+    ...<7 lines>...
+        student_id=student_id,
+    )
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 76, in validate_search_request
+    req_ids = [] if required_course_ids is None else list(required_course_ids)
+                                                     ~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'bool' object is not iterable
+
+======================================================================
+ERROR: test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='candidate_course_ids', value=123)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 31, in test_request_identifiers_reject_wrong_containers
+    self.assert_rejected(**{key: value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 23, in assert_rejected
+    result = search_best_schedules(make_data() if data is None else data, **kwargs)
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 261, in search_best_schedules
+    errors = validate_search_request(
+        data=data,
+    ...<7 lines>...
+        student_id=student_id,
+    )
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 77, in validate_search_request
+    cand_ids = [] if candidate_course_ids is None else list(candidate_course_ids)
+                                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not iterable
+
+======================================================================
+ERROR: test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='candidate_course_ids', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 31, in test_request_identifiers_reject_wrong_containers
+    self.assert_rejected(**{key: value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 23, in assert_rejected
+    result = search_best_schedules(make_data() if data is None else data, **kwargs)
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 261, in search_best_schedules
+    errors = validate_search_request(
+        data=data,
+    ...<7 lines>...
+        student_id=student_id,
+    )
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\modules\F7.py", line 77, in validate_search_request
+    cand_ids = [] if candidate_course_ids is None else list(candidate_course_ids)
+                                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'bool' object is not iterable
+
+======================================================================
+FAIL: test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='credits', value=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 42, in test_bad_course_fields_are_reported
+    self.assert_rejected(data, required_course_ids=['A'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='credits', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 42, in test_bad_course_fields_are_reported
+    self.assert_rejected(data, required_course_ids=['A'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='name', value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 42, in test_bad_course_fields_are_reported
+    self.assert_rejected(data, required_course_ids=['A'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 42, in test_bad_course_fields_are_reported
+    self.assert_rejected(data, required_course_ids=['A'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[[8, 'z']])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 42, in test_bad_course_fields_are_reported
+    self.assert_rejected(data, required_course_ids=['A'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[[True, '1']])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 42, in test_bad_course_fields_are_reported
+    self.assert_rejected(data, required_course_ids=['A'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[[1, []]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 42, in test_bad_course_fields_are_reported
+    self.assert_rejected(data, required_course_ids=['A'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) (key='time_slots', value=[[1, '2'], (1, '2')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 42, in test_bad_course_fields_are_reported
+    self.assert_rejected(data, required_course_ids=['A'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) (records=[{}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 51, in test_bad_enrollment_records_are_reported
+    self.assert_rejected(data)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) (records=[{'student_id': 'S1', 'course_id': 'missing'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 51, in test_bad_enrollment_records_are_reported
+    self.assert_rejected(data)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) (records=[{'student_id': 'S1', 'course_id': 'A'}, {'student_id': 'S1', 'course_id': 'A'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 51, in test_bad_enrollment_records_are_reported
+    self.assert_rejected(data)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) (records=[{'student_id': [], 'course_id': 'A'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 51, in test_bad_enrollment_records_are_reported
+    self.assert_rejected(data)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) (kwargs={'preferences': {'unknown': 1}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 77, in test_bad_preferences_slots_and_limits_are_reported
+    self.assert_rejected(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) (kwargs={'limit': -1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 77, in test_bad_preferences_slots_and_limits_are_reported
+    self.assert_rejected(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) (kwargs={'limit': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 77, in test_bad_preferences_slots_and_limits_are_reported
+    self.assert_rejected(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) (kwargs={'limit': '5'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 77, in test_bad_preferences_slots_and_limits_are_reported
+    self.assert_rejected(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_direct_scoring_and_grid_reject_invalid_courses (tests.test_f7.F7ValidationTests.test_direct_scoring_and_grid_reject_invalid_courses) (function='score_schedule')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 82, in test_direct_scoring_and_grid_reject_invalid_courses
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_direct_scoring_and_grid_reject_invalid_courses (tests.test_f7.F7ValidationTests.test_direct_scoring_and_grid_reject_invalid_courses) (function='render_weekly_grid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 82, in test_direct_scoring_and_grid_reject_invalid_courses
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_direct_scoring_rejects_invalid_weights (tests.test_f7.F7ValidationTests.test_direct_scoring_rejects_invalid_weights)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 86, in test_direct_scoring_rejects_invalid_weights
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonfinite_and_invalid_weights_are_rejected (tests.test_f7.F7ValidationTests.test_nonfinite_and_invalid_weights_are_rejected) (value=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 68, in test_nonfinite_and_invalid_weights_are_rejected
+    self.assert_rejected(weights={'fewer_days': value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nonfinite_and_invalid_weights_are_rejected (tests.test_f7.F7ValidationTests.test_nonfinite_and_invalid_weights_are_rejected) (value=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 68, in test_nonfinite_and_invalid_weights_are_rejected
+    self.assert_rejected(weights={'fewer_days': value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='required_course_ids', value='A')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 31, in test_request_identifiers_reject_wrong_containers
+    self.assert_rejected(**{key: value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='required_course_ids', value={'A': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 31, in test_request_identifiers_reject_wrong_containers
+    self.assert_rejected(**{key: value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='candidate_course_ids', value='A')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 31, in test_request_identifiers_reject_wrong_containers
+    self.assert_rejected(**{key: value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) (key='candidate_course_ids', value={'A': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 31, in test_request_identifiers_reject_wrong_containers
+    self.assert_rejected(**{key: value})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 24, in assert_rejected
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+FAILED (failures=25, errors=5)

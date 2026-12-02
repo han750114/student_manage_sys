@@ -1,0 +1,102 @@
+from docx import Document
+from docx.shared import Pt
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from copy import deepcopy
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+from io import BytesIO
+import re,ast,json
+ref=next(Path('output/documents').glob('115*.docx')); d=Document(ref)
+old=Document(next(Path('C:/Users/shuha/Downloads/114590451_py_iteration2').glob('115*.docx')))
+members=[p.text.split() for p in old.paragraphs[11:17]]; roles=[[c.text.strip() for c in r.cells] for r in old.tables[1].rows[1:]]
+body=d._element.body; ends=[x for x in body if x.tag==qn('w:p') and x.xpath('./w:pPr/w:sectPr')]+[body.sectPr]
+assert len(ends)==23
+tabex=deepcopy(d.tables[21]._tbl.tblPr)
+ps=d.paragraphs
+def font(r,size,b=False):
+ r.font.name='Times New Roman';r.font.size=Pt(size);r.bold=b;r._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'標楷體');return r
+def at(el):ends[page-1].addprevious(el)
+def txt(s,size=12,b=False,space=6,before=0,center=False):
+ q=d.add_paragraph();at(q._p);q.paragraph_format.space_before=Pt(before);q.paragraph_format.space_after=Pt(space);q.paragraph_format.line_spacing=1.18
+ if center:q.alignment=1
+ font(q.add_run(s),size,b);return q
+def H(s):return txt(s,18,True,10,8)
+def h(s):return txt(s,15,True,7,7)
+def sub(s):return txt(s,13,True,5,5)
+def link(q,label,url):
+ hl=OxmlElement('w:hyperlink');hl.set(qn('r:id'),d.part.relate_to(url,RT.HYPERLINK,is_external=True))
+ r=q.add_run(label);font(r,11);r.underline=True;hl.append(r._r);q._p.append(hl)
+def tbl(cols,rows,widths=None,size=11):
+ t=d.add_table(rows=0,cols=len(cols));at(t._tbl);t.style='Table Grid';t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False
+ widths=widths or [1]*len(cols)
+ w=min(480,d.sections[page-1].page_width.pt-d.sections[page-1].left_margin.pt-d.sections[page-1].right_margin.pt-3)
+ for c,x in zip(t.columns,widths):c.width=Pt(w*x/sum(widths))
+ for i,row in enumerate([cols]+rows):
+  rr=t.add_row();rr._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+  for c,x,wd in zip(rr.cells,row,widths):
+   c.width=Pt(w*wd/sum(widths));q=c.paragraphs[0];q.paragraph_format.space_before=Pt(3);q.paragraph_format.space_after=Pt(3);q.paragraph_format.line_spacing=1.05;font(q.add_run(str(x)),size,i==0)
+ return t
+def diagram(labels,kind):
+ im=Image.new('RGB',(1200,580),'white');dr=ImageDraw.Draw(im);ft=ImageFont.truetype('C:/Windows/Fonts/kaiu.ttf',31)
+ def box(x,y,w,ht,t,ellipse=False):
+  (dr.ellipse if ellipse else dr.rectangle)((x,y,x+w,y+ht),outline='black',width=3);dr.multiline_text((x+w/2,y+ht/2),t,font=ft,fill='black',anchor='mm',align='center',spacing=7)
+ if kind==0:
+  for j,(actor,a,b) in enumerate(labels):
+   x=25+j*590;box(x+110,35,325,74,actor)
+   for k,z in enumerate([a,b]):
+    y=188+k*160;dr.line((x+70,75,x+110,75),fill='black',width=3);dr.line((x+70,75,x+70,y+50,x+103,y+50),fill='black',width=3);box(x+103,y,410,100,z,True)
+ else:
+  box(345,15,510,85,labels[0]);dr.line((600,100,600,150),fill='black',width=3)
+  for i,(a,b) in enumerate(labels[1:]):
+   x=15+i*395;mid=x+187;dr.line((600,150,mid,150,mid,200),fill='black',width=3);box(x,200,375,95,a);dr.line((mid,295,mid,352),fill='black',width=3);box(x,352,375,140,b)
+ out=BytesIO();im.save(out,'PNG');out.seek(0);q=txt('',space=0,center=True);q.add_run().add_picture(out,width=Pt(430))
+# Keep original cover, contents, page sections and footers.
+for el in list(body)[list(body).index(ends[1])+1:]:
+ if el not in ends:body.remove(el)
+for i in [25,]:
+ for r in ps[i].runs:r.text=r.text.replace('Vesrion','Version')
+for t in d.tables[:2]:t._tbl.getparent().remove(t._tbl)
+ps[4].paragraph_format.space_after=Pt(140)
+for line in members:
+ q=ps[6].insert_paragraph_before();q.alignment=1;q.paragraph_format.space_after=Pt(1);font(q.add_run('　'.join(line)),13)
+ps[6].paragraph_format.space_before=Pt(35)
+ps[8].runs[0].text='2026/11/21'
+page=3
+H('1 簡介 (Introduction)');h('1.1 目標 (Purpose)')
+txt('本次迭代將上一版規劃的活動與教室配置（F4）、課程篩選與可行性檢查（F5）接入選單，並透過資料儲存與回歸測試（F6）驗證跨模組操作。學生可在加選前查詢限制，活動管理員可在登記活動前確認場地容量、設備與時段。')
+h('1.2 系統名稱 (Identification)');txt(old.paragraphs[36].text.strip());txt('Campus Course Registration and Timetable Planning System')
+h('1.3 概觀 (Overview)');txt('Iteration 2 已建立課程、學生、教室與選課紀錄的共用資料來源。本版讓活動加入同一份資料：建立、報名及取消活動後，指定週的課表及場地查詢能反映異動。查詢候選課程或檢查單門課程時不會寫入選課紀錄，學生確認後才由加選選單辦理。')
+txt('本版使用 Python 命令列介面及五份 UTF-8 JSON 檔。回歸測試涵蓋 F1～F6；活動參加者的個人行程衝突、學生刪除關聯及整份選課方案的限制彙總仍待處理。F7～F11 屬後續迭代。')
+page=4
+H('2 系統 (System)');h('2.1 系統描述 (System Description)');txt('學生使用選單 3、4、6 完成選課、課表與篩選操作；管理活動的人員使用選單 5 安排場地。角色代表操作職責，系統目前以本機選單提供服務。')
+sub('2.1.1 使用案例模型 (Use Case Model)');diagram([('活動管理員','查詢場地與限制','建立、異動或取消活動'),('學生','報名活動及查看課表','篩選、檢查及加選課程')],0);txt('圖一、Iteration 3 使用案例模型',11,center=True)
+sub('F4 Use Case 描述：新增活動');txt('Use Case ID：UC-F4-01　　主要參與者：活動管理員\\n目的：為活動安排合適教室，並將活動保存供後續報名。\\n前置條件：能載入五份系統資料，且可取得當次操作的節次鐘點。\\n觸發事件：從主選單 5 進入「新增活動」。')
+page=5
+sub('後置條件 (Postcondition)');txt('成功時，活動以 scheduled 狀態寫入 activities.json，初始參加者清單為空。失敗時保留原資料。')
+sub('主要成功流程 (Main Success Scenario)');txt('1. 管理員輸入活動代號、名稱、日期、起訖時間、人數、教室及設備需求。\\n2. 提供十二節的實際鐘點，系統將每週課程與當日活動放在同一時間尺度比較。\\n3. 核對代號、教室容量及設備，並檢查教室是否已有課程或活動。\\n4. 驗證通過後儲存活動，再更新當次操作中的資料。\\n5. 學生報名後，可在該週個人課表查看活動。')
+sub('替代流程 (Alternative / Exception Flow)');txt('3a. 若教室有衝突，回報原因。管理員可用「篩選教室」比較其他場地。\\n3b. 若所需設備未登錄，該教室無法通過設備檢查。\\n4a. 若存檔失敗，回報錯誤並保留磁碟與記憶體原狀。')
+sub('輸入與預期輸出 (Input / Output)');txt('示例：建立 20 人的讀書會，教室容量為 20，無設備需求且當日無占用。預期活動可加入。若相同教室在該時間已有排定活動，則拒絕新增。')
+sub('F5 Use Case 描述：加選前檢查');txt('學生輸入希望課程、必修、禁排時段與偏好星期。系統排除不合條件的候選並標示偏好，再接受單門可行性或指定清單學分檢查。需要保存選課時，另由主選單 3 辦理。')
+page=6
+sub('2.1.2 系統架構圖 (System Architecture Diagram)');diagram(['main.py　選單、輸入與顯示',('活動與教室配置','activities\\nscheduling'),('選課及課表查詢','course_filter、conflicts\\ntimetable'),('共用資料讀寫','system_data、storage\\ndata/*.json')],1);txt('圖二、系統架構與模組分工',11,center=True)
+h('2.2 系統資料 (System Data)');sub('2.2.1 資料格式 (Data Format)')
+tbl(['資料檔','欄位與用途'],[('students／courses','學生學分上限、課程學分、名額、教室與每週時段。'),('classrooms','教室代號及容量；正式資料目前未登錄設備。'),('enrollments','學生與課程的關聯。由紀錄推算已選課程、修課人數及學分。'),('activities','活動日期、起訖鐘點、容量、教室、設備、參加者與狀態。')],[1,3]);txt('正式資料含 20 門課、15 名學生、5 間教室；活動及選課紀錄起始為空。十項活動模擬採獨立測資。')
+page=7
+H('3 軟體設計 (Software Design)');h('3.1 函式功能介面 (Functionality Interface)')
+tbl(['項目','說明'],[('函式名稱','add_activity(activity, data, period_times)'),('功能描述','驗證擬辦活動及場地條件，建立更新後的活動清單。'),('輸入','activity 為活動字典；data 是系統資料；period_times 指定十二節鐘點。'),('成功輸出','ok 為 True，data 為新清單；原清單保留。'),('錯誤處理','代號重複、教室不足或時段衝突時回傳 errors。CLI 僅在成功時存檔。')],[1,3])
+sub('呼叫範例與 F5 介面');txt('result = add_activity(activity, data, period_times)\\nif result["ok"]:\\n    updated_activities = result["data"]',11)
+tbl(['函式','主要輸入及回傳'],[('filter_courses','以課程、偏好與選課紀錄產生候選，標記必修與偏好星期。'),('check_course_feasibility','學號、課號、資料、限制及可選的 period_times；彙整單門加選限制，不存檔。'),('check_credit_range','指定課程清單與學分上下限，回傳未達或超過限制的原因。')],[1.3,2.5])
+repo='https://github.com/han750114/student_manage_sys';base=repo+'/blob/849d9cee415e71588125dd699d615f879297432e/'
+q=txt('程式碼連結：');link(q,'活動與教室模組',base+'modules/activities.py');q.add_run('　');link(q,'課程篩選模組',base+'modules/course_filter.py')
+page=8
+H('4 專案管理 (Project Management)');h('4.1 工作分解表 (Work Breakdown Structure)')
+for title,desc in [('1. 需求分析','1.1 從上一輪 F4 草案整理活動、場地、設備及參加者關係。\\n1.2 區分學生的禁排時段與偏好星期；前者用於排除，後者用於標示。'),('2. 功能設計','2.1 場地配置沿用共同時間規則，活動以日期及鐘點表達。\\n2.2 以 enrollments 計算選課人數及學分，避免重複維護。\\n2.3 新增與查詢分開設計，查詢操作不寫入檔案。'),('3. 功能實作','3.1 F4：活動新增、修改、取消、查詢、教室篩選與報名。\\n3.2 F5：候選篩選、單門可行性及指定清單的學分上下限。\\n3.3 F6：沿用既有儲存介面，先存檔再更新使用中的資料。'),('4. 測試與整合','4.1 單元測試涵蓋容量、設備、時間邊界與儲存錯誤。\\n4.2 整合測試串起報名、重啟與課表；另外檢查唯讀查詢及存檔失敗。\\n4.3 記錄測試結果、已知限制，以及下輪需確認的關聯處理規則。')]:
+ sub(title);txt(desc)
+page=9
+sub('團隊分工');tbl(['組員','職位','主要角色','階段工作'],[[r[0].split()[-1],r[1],r[2],r[3]] for r in roles],[1,0.85,2,2.7])
+txt('表列職責沿用團隊 Iteration 2 報告；本輪可追溯的提交人列於第 4.2 節。',11)
+diagram(['Iteration 3　期中整合',('F4 活動與教室','配置及報名\\n查詢與取消'),('F5 課程篩選','候選與單門檢查\\n清單學分檢查'),('F6 儲存與回歸','存檔及重啟\\n錯誤與回復')],1);txt('圖三、Iteration 3 工作分解圖',11,center=True)

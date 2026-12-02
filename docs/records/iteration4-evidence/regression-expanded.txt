@@ -1,0 +1,5 @@
+Command: python -B -X utf8 -m unittest discover -s tests -p *test*.py -q
+----------------------------------------------------------------------
+Ran 329 tests in 1.171s
+
+OK

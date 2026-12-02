@@ -1,0 +1,129 @@
+test_empty_catalogue_and_zero_limit (tests.test_f7.F7SearchTests.test_empty_catalogue_and_zero_limit) ... ok
+test_enrolled_courses_are_included_in_complete_results (tests.test_f7.F7SearchTests.test_enrolled_courses_are_included_in_complete_results) ... FAIL
+test_enrolled_required_course_counts_once_even_when_full (tests.test_f7.F7SearchTests.test_enrolled_required_course_counts_once_even_when_full) ... FAIL
+test_exact_credit_boundary_and_duplicate_ids (tests.test_f7.F7SearchTests.test_exact_credit_boundary_and_duplicate_ids) ... ok
+test_existing_credits_prevent_exceeding_student_limit (tests.test_f7.F7SearchTests.test_existing_credits_prevent_exceeding_student_limit) ... FAIL
+test_explicit_credit_limit_cannot_override_student_limit (tests.test_f7.F7SearchTests.test_explicit_credit_limit_cannot_override_student_limit) ... ok
+test_fixed_course_conflicts_produce_no_solution_and_reasons (tests.test_f7.F7SearchTests.test_fixed_course_conflicts_produce_no_solution_and_reasons) ... 
+  test_fixed_course_conflicts_produce_no_solution_and_reasons (tests.test_f7.F7SearchTests.test_fixed_course_conflicts_produce_no_solution_and_reasons) (mode='forbidden') ... FAIL
+  test_fixed_course_conflicts_produce_no_solution_and_reasons (tests.test_f7.F7SearchTests.test_fixed_course_conflicts_produce_no_solution_and_reasons) (mode='over_limit') ... FAIL
+  test_fixed_course_conflicts_produce_no_solution_and_reasons (tests.test_f7.F7SearchTests.test_fixed_course_conflicts_produce_no_solution_and_reasons) (mode='overlap') ... FAIL
+test_full_and_forbidden_candidates_are_excluded (tests.test_f7.F7SearchTests.test_full_and_forbidden_candidates_are_excluded) ... ok
+test_limit_does_not_change_feasible_count (tests.test_f7.F7SearchTests.test_limit_does_not_change_feasible_count) ... ok
+test_matches_independent_exhaustive_oracle (tests.test_f7.F7SearchTests.test_matches_independent_exhaustive_oracle) ... ok
+test_no_solution_explains_unattainable_minimum (tests.test_f7.F7SearchTests.test_no_solution_explains_unattainable_minimum) ... FAIL
+test_required_courses_are_always_present (tests.test_f7.F7SearchTests.test_required_courses_are_always_present) ... ok
+test_required_full_or_conflicting_courses_are_infeasible (tests.test_f7.F7SearchTests.test_required_full_or_conflicting_courses_are_infeasible) ... ok
+test_search_preserves_inputs_and_returns_independent_copies (tests.test_f7.F7SearchTests.test_search_preserves_inputs_and_returns_independent_copies) ... ok
+test_grid_rejects_overwriting_conflicting_courses (tests.test_f7.F7ScoringTests.test_grid_rejects_overwriting_conflicting_courses) ... FAIL
+test_grid_uses_correct_sunday_last_period (tests.test_f7.F7ScoringTests.test_grid_uses_correct_sunday_last_period) ... ok
+test_metrics_and_default_weighted_score (tests.test_f7.F7ScoringTests.test_metrics_and_default_weighted_score) ... ok
+test_weight_change_reverses_first_choice (tests.test_f7.F7ScoringTests.test_weight_change_reverses_first_choice) ... ok
+test_zero_and_large_finite_weights_keep_finite_scores (tests.test_f7.F7ScoringTests.test_zero_and_large_finite_weights_keep_finite_scores) ... FAIL
+
+======================================================================
+FAIL: test_enrolled_courses_are_included_in_complete_results (tests.test_f7.F7SearchTests.test_enrolled_courses_are_included_in_complete_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 107, in test_enrolled_courses_are_included_in_complete_results
+    self.assertEqual({frozenset(r['course_ids']) for r in rows},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {frozenset(['A']), frozenset(['A', 'B'])})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+frozenset()
+frozenset({'B'})
+Items in the second set but not the first:
+frozenset({'B', 'A'})
+frozenset({'A'})
+
+======================================================================
+FAIL: test_enrolled_required_course_counts_once_even_when_full (tests.test_f7.F7SearchTests.test_enrolled_required_course_counts_once_even_when_full)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 126, in test_enrolled_required_course_counts_once_even_when_full
+    rows = self.schedules(self.search(data, required_course_ids=['A', 'A'],
+                                     candidate_course_ids=['A'], student_id='S1'))
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 95, in schedules
+    self.assertTrue(result['ok'], result['errors'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['必修課無法納入：A（A）已額滿']
+
+======================================================================
+FAIL: test_existing_credits_prevent_exceeding_student_limit (tests.test_f7.F7SearchTests.test_existing_credits_prevent_exceeding_student_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 116, in test_existing_credits_prevent_exceeding_student_limit
+    self.assertEqual([r['course_ids'] for r in rows], [['A']])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [['B'], []] != [['A']]
+
+First differing element 0:
+['B']
+['A']
+
+First list contains 1 additional elements.
+First extra element 1:
+[]
+
+- [['B'], []]
++ [['A']]
+
+======================================================================
+FAIL: test_fixed_course_conflicts_produce_no_solution_and_reasons (tests.test_f7.F7SearchTests.test_fixed_course_conflicts_produce_no_solution_and_reasons) (mode='forbidden')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 142, in test_fixed_course_conflicts_produce_no_solution_and_reasons
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_fixed_course_conflicts_produce_no_solution_and_reasons (tests.test_f7.F7SearchTests.test_fixed_course_conflicts_produce_no_solution_and_reasons) (mode='over_limit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 142, in test_fixed_course_conflicts_produce_no_solution_and_reasons
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_fixed_course_conflicts_produce_no_solution_and_reasons (tests.test_f7.F7SearchTests.test_fixed_course_conflicts_produce_no_solution_and_reasons) (mode='overlap')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 142, in test_fixed_course_conflicts_produce_no_solution_and_reasons
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_no_solution_explains_unattainable_minimum (tests.test_f7.F7SearchTests.test_no_solution_explains_unattainable_minimum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 148, in test_no_solution_explains_unattainable_minimum
+    self.assertFalse(result['ok'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_grid_rejects_overwriting_conflicting_courses (tests.test_f7.F7ScoringTests.test_grid_rejects_overwriting_conflicting_courses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 262, in test_grid_rejects_overwriting_conflicting_courses
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_zero_and_large_finite_weights_keep_finite_scores (tests.test_f7.F7ScoringTests.test_zero_and_large_finite_weights_keep_finite_scores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\shuha\OneDrive\Desktop\student_manage_sys\tests\test_f7.py", line 253, in test_zero_and_large_finite_weights_keep_finite_scores
+    self.assertTrue(math.isfinite(score))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.007s
+
+FAILED (failures=9)

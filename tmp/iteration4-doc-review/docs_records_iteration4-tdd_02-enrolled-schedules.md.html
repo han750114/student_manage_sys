@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><body><h1 id="tdd-work-sheet-2-enrollments-and-complete-schedules">TDD work sheet 2: enrollments and complete schedules</h1>
+<p>Status: unassigned; personal execution not recorded.
+Member: <strong><em>_</em></strong><strong><em>  Actual date: </em></strong><strong><em>_</em></strong>  Reviewer: <strong><em>_</em></strong>___</p>
+<h2 id="scope-and-understanding">Scope and understanding</h2>
+<p>Own the user's confirmed rule: retain enrolled courses, union them with required
+courses and count complete-schedule credits/scoring exactly once. Read the fixed
+selection and seat handling in search_best_schedules. Explain why an existing
+student retains a full course's seat and why an explicit high maximum cannot
+override the student's limit.</p>
+<p>Primary F7SearchTests cases: enrolled_courses_are_included_in_complete_results,
+existing_credits_prevent_exceeding_student_limit,
+explicit_credit_limit_cannot_override_student_limit,
+enrolled_required_course_counts_once_even_when_full,
+fixed_course_conflicts_produce_no_solution_and_reasons.
+Also retain TestF7EnrolledCourses as regression. The other search cases belong
+primarily to sheet 3; running the shared class does not duplicate ownership.</p>
+<p>Hand example: enrolled A=3 credits, candidate B=3, ceiling=5 must retain only A;
+ceiling=6 permits A+B. Required A already enrolled must count only 3 credits.</p>
+<h2 id="shared-reference-evidence">Shared reference evidence</h2>
+<p><a href="../iteration4-evidence/red-search.txt">Search Red</a> and
+<a href="../iteration4-evidence/green-search.txt">Search Green</a> record this session's
+failure-first corrections. They do not establish this member's participation.</p>
+<h2 id="personal-requirement-test-red-green-refactor-regression">Personal Requirement -&gt; Test -&gt; Red -&gt; Green -&gt; Refactor -&gt; Regression</h2>
+<ul>
+<li>Requirement: actual unmet enrollment/credit behavior, confirmed rule and impact.</li>
+<li>Test: named test, initial enrollments, expected complete IDs/credits and edge cases.</li>
+<li>Red: command, date, version/hash, expected versus actual result and saved output.</li>
+<li>Green: minimal change, affected function and passing command/output.</li>
+<li>Refactor: actual deduplication/credit/selection improvement without changed behavior.</li>
+<li>Regression: affected and full commands below, actual counts and output locations.</li>
+</ul>
+<pre><code class="language-powershell">python -B -X utf8 -m unittest tests.test_f7.F7SearchTests tests.test_f7_enrolled -v
+python -B -X utf8 -m unittest discover -s tests -v
+</code></pre>
+<h2 id="personal-explanation-and-review">Personal explanation and review</h2>
+<ul>
+<li>Input / Process / Output / Boundary or Error Case:</li>
+<li>Actual contribution versus AI/shared work:</li>
+<li>AI prompt, accepted/rejected advice, reason and verification:</li>
+<li>Non-author review findings, corrections and retest:</li>
+<li>Personal reflection and remaining issues:</li>
+</ul>
+<p>Current behavior is already implemented. Reading/rerunning it is understanding
+or regression work; do not claim a personal Red without a genuine unmet behavior.</p></body>

@@ -1,0 +1,184 @@
+<!doctype html><meta charset="utf-8"><h1 id="iteration-4-integration-and-shared-tdd-evidence">Iteration 4 integration and shared TDD evidence</h1>
+<p>Date: 2026-12-02. Starting commit: <code>44976a4</code>.
+This is a shared execution record of this AI-assisted session, not a completed
+personal TDD report for any teammate. No commits, pushes, team meeting, human
+review feedback or original F7 TDD history are claimed.</p>
+<h2 id="request-and-confirmed-decisions">Request and confirmed decisions</h2>
+<p>The user requested all corrections from the Iteration 4 review, tests, CLI,
+requirements, TDD evidence and progress documentation. They then confirmed:</p>
+<ol>
+<li>Retain enrolled courses and recommend complete schedules. Existing required
+   courses count once; total credits and scoring include the retained courses.
+   Searching does not add/drop courses or save data.</li>
+<li>Retain the existing scoring formulas/default weights and allow overrides.</li>
+<li>Split the TDD work into five documents for different teammates to write.</li>
+</ol>
+<p>These are session decisions, not evidence of a team meeting or formal approval.</p>
+<h2 id="five-personal-work-sheets">Five personal work sheets</h2>
+<p>See the <a href="iteration4-tdd/README.md">allocation index</a>. Each sheet has a distinct
+scope, source/test pointers, shared evidence references and blank fields for the
+assigned member's actual Requirement/Test/Red/Green/Refactor/Regression work.
+Member names, personal participation, command output and reviewer feedback must
+be supplied by the people who actually perform that work.</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="iteration4-tdd/01-input-validation.md">01</a></td>
+<td>Input and record validation</td>
+</tr>
+<tr>
+<td><a href="iteration4-tdd/02-enrolled-schedules.md">02</a></td>
+<td>Retained enrollments and complete-schedule credits</td>
+</tr>
+<tr>
+<td><a href="iteration4-tdd/03-search-constraints.md">03</a></td>
+<td>Feasible combinations, no solutions and dated activity constraints</td>
+</tr>
+<tr>
+<td><a href="iteration4-tdd/04-scoring-and-ranking.md">04</a></td>
+<td>Scoring, adjustable weights and safe course grids</td>
+</tr>
+<tr>
+<td><a href="iteration4-tdd/05-cli-integration.md">05</a></td>
+<td>Menu, read-only behavior, error recovery and demonstration</td>
+</tr>
+</tbody>
+</table>
+<h2 id="architecture-review-and-corrections">Architecture review and corrections</h2>
+<p>The existing F1-F6 architecture was retained. The prior F7 mixed pure search with
+file loading/display and was inaccessible from main.py. The implementation now
+lives in <code>modules/schedule_search.py</code>, with <code>modules/F7.py</code> preserving public
+imports. The distinct filename also avoids Windows case-only naming conflicts.
+main.py owns all interaction and demo loading. Shared course validation, activity
+projection and F3 indices/grid presentation are reused.</p>
+<p>Corrections cover malformed inputs, finite weights, retained-course credit
+limits, existing required/full courses, contradictory fixed selections, no-solution
+reasons, deterministic sorting, safe grid construction and cwd-independent demo
+loading. JSON schema and production data remain unchanged.</p>
+<h2 id="actual-failure-first-sequence">Actual failure-first sequence</h2>
+<p>Logs are retained under <a href="iteration4-evidence/README.md">iteration4-evidence</a>.
+Counts below are unittest methods; subtest failures are reported separately.
+Tests for existing functionality are regression coverage, not retroactive proof
+of TDD for the original F7 developer. The failure-first sequence here concerns
+new corrections/integration performed in this session.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Command/test selection</th>
+<th>Actual result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td><code>python -B -X utf8 -m unittest discover -s tests -v</code></td>
+<td>236 passed</td>
+<td><a href="iteration4-evidence/baseline.txt">baseline</a>, <a href="iteration4-evidence/baseline.json">initial hashes</a></td>
+</tr>
+<tr>
+<td>Validation Red</td>
+<td><code>python -B -X utf8 -m unittest tests.test_f7.F7ValidationTests -v</code></td>
+<td>9 methods; 25 subtest failures, 5 errors</td>
+<td><a href="iteration4-evidence/red-validation.txt">Red</a></td>
+</tr>
+<tr>
+<td>Validation Green</td>
+<td><code>python -B -X utf8 -m unittest tests.test_f7.F7ValidationTests tests.test_f7_enrolled -v</code></td>
+<td>10 passed</td>
+<td><a href="iteration4-evidence/green-validation.txt">Green</a></td>
+</tr>
+<tr>
+<td>Search/score Red</td>
+<td><code>python -B -X utf8 -m unittest tests.test_f7.F7SearchTests tests.test_f7.F7ScoringTests -v</code></td>
+<td>19 methods; 9 failures</td>
+<td><a href="iteration4-evidence/red-search.txt">Red</a></td>
+</tr>
+<tr>
+<td>Search/score Green</td>
+<td><code>python -B -X utf8 -m unittest tests.test_f7 tests.test_f7_enrolled -v</code></td>
+<td>29 passed, before six activity cases were added</td>
+<td><a href="iteration4-evidence/green-search.txt">Green</a></td>
+</tr>
+<tr>
+<td>CLI Red</td>
+<td><code>python -B -X utf8 -m unittest tests.test_f7_cli -v</code></td>
+<td>9 methods; 8 failures</td>
+<td><a href="iteration4-evidence/red-cli.txt">Red</a></td>
+</tr>
+<tr>
+<td>CLI integration attempt</td>
+<td>Same CLI command after initial implementation</td>
+<td>8 passed, 1 failed: explicit zero minimum rejected by existing F5 parser</td>
+<td><a href="iteration4-evidence/cli-integration-attempt.txt">Attempt</a></td>
+</tr>
+<tr>
+<td>Integrated Green</td>
+<td><code>python -B -X utf8 -m unittest tests.test_f7 tests.test_f7_enrolled tests.test_f7_cli -v</code></td>
+<td>44 passed, including six activity cases</td>
+<td><a href="iteration4-evidence/green-integration.txt">Green</a>, <a href="iteration4-evidence/green-integration.json">stage hashes</a></td>
+</tr>
+<tr>
+<td>Refactor</td>
+<td>Same F7 selection after cached suffix bounds/shared grid display</td>
+<td>44 passed</td>
+<td><a href="iteration4-evidence/refactor.txt">Refactor</a></td>
+</tr>
+<tr>
+<td>Regression</td>
+<td><code>python -B -X utf8 -m unittest discover -s tests -v</code></td>
+<td>279 passed</td>
+<td><a href="iteration4-evidence/regression.txt">Standard</a></td>
+</tr>
+<tr>
+<td>Extended regression</td>
+<td><code>python -B -X utf8 -m unittest discover -s tests -p '*test*.py' -q</code></td>
+<td>329 passed</td>
+<td><a href="iteration4-evidence/regression-expanded.txt">Expanded</a></td>
+</tr>
+<tr>
+<td>Demo</td>
+<td><code>python -B -X utf8 -m modules.F7</code></td>
+<td>Exit 0; ranked complete grids displayed</td>
+<td><a href="iteration4-evidence/demo.txt">Demo</a></td>
+</tr>
+</tbody>
+</table>
+<p>Green added explicit record/request validation, a fixed enrollment/required union,
+complete credit/scoring calculations, seat retention, failure explanations and
+the menu/demo. F7 permits minimum zero without changing F5's existing default.
+Refactor cached suffix-credit sums and reused the same grid printer for F3/F7.
+No historical Red/Green source snapshots were invented; recorded console output
+and the initial commit identify the real session checkpoints. The captured hashes
+identify the initial and integrated working files, not additional Git commits.</p>
+<h2 id="ai-collaboration-and-review-findings">AI collaboration and review findings</h2>
+<p>The initial review identified missing menu integration, incomplete validation,
+uncounted enrolled credits, self-conflicting required courses, limited tests and
+missing TDD/specification evidence. The user accepted completing those items.
+The implementation follows their two explicit rule selections above.</p>
+<p>Independent checks include a five-solution exhaustive oracle and a weight change
+that reverses the top recommendation. Tests compare temporary-store bytes before
+and after search and after restart. The demo also runs from another directory.
+An initial CLI attempt exposed F5's positive-minimum parser mismatch; an opt-in
+F7 zero-minimum path corrected it while the full suite guards existing callers.
+During implementation, a case-only module naming attempt conflicted on Windows;
+the distinct <code>schedule_search.py</code> name and compatibility wrapper resolved it.</p>
+<h2 id="completion-boundary-and-next-iteration">Completion boundary and next iteration</h2>
+<p>The tested working version implements F7 requirements and CLI. Formal teammate
+review, team meeting evidence, each member's own TDD work and final team acceptance
+remain pending. Use the <a href="2026-12-02-iteration4-review-handoff.md">review handoff</a>.
+F4/F5 known limitations in their existing interface document remain separate.
+F8 two-algorithm comparison and 8/12/16-course experiments are next-iteration work;
+this iteration's demo and completed-leaf count do not establish F8 acceptance.</p>
+<p>Documentation QA read back 15 changed/new Markdown files as UTF-8, rendered them
+to HTML and inspected heading/table/code-block structure and local link targets.
+No missing targets, unclosed fences or replacement characters were found.
+All five production JSON SHA-256 values match the baseline. See
+<a href="iteration4-evidence/document-checks.json">document/data checks</a>.</p>

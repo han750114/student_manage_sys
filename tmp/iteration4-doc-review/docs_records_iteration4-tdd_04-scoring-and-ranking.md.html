@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><body><h1 id="tdd-work-sheet-4-scoring-weights-and-course-grids">TDD work sheet 4: scoring, weights and course grids</h1>
+<p>Status: unassigned; personal execution not recorded.
+Member: <strong><em>_</em></strong><strong><em>  Actual date: </em></strong><strong><em>_</em></strong>  Reviewer: <strong><em>_</em></strong>___</p>
+<h2 id="scope-and-understanding">Scope and understanding</h2>
+<p>Own score_schedule, the sorting rule and render_weekly_grid. Read the formulas
+in <a href="../../f7_requirements.md">F7 requirements</a>. The user approved retaining the
+five existing metrics and default weights. Explain early-period counting,
+preferred-course denominator, rounding, stable ties and all-zero weights.</p>
+<p>Cases: all five F7ScoringTests. Hand-calculate the metric example yielding 65.42;
+show why early-course A loses to B when only avoiding early periods matters,
+then wins when only preferred courses matter. Include finite extreme weights,
+Sunday period c and rejection of overlapping grid cells.</p>
+<h2 id="shared-reference-evidence">Shared reference evidence</h2>
+<p><a href="../iteration4-evidence/red-search.txt">Search/scoring Red</a> includes nonfinite
+results from very large finite weights and overwritten conflicting grid cells.
+<a href="../iteration4-evidence/green-search.txt">Green</a> verifies those corrections and
+existing score/ranking coverage. These shared outputs are not a personal cycle.</p>
+<h2 id="personal-requirement-test-red-green-refactor-regression">Personal Requirement -&gt; Test -&gt; Red -&gt; Green -&gt; Refactor -&gt; Regression</h2>
+<ul>
+<li>Requirement: real unmet scoring/rendering behavior; obtain confirmation before changing formulas.</li>
+<li>Test: name, numeric example, manually derived metrics/score/rank or grid cell.</li>
+<li>Red: exact command, date, version/hash, expected versus actual and output path.</li>
+<li>Green: minimal change and passing output; explain any numerical handling.</li>
+<li>Refactor: actual readability/numeric improvement with unchanged approved formulas.</li>
+<li>Regression: affected and full commands below, actual results and output locations.</li>
+</ul>
+<pre><code class="language-powershell">python -B -X utf8 -m unittest tests.test_f7.F7ScoringTests -v
+python -B -X utf8 -m unittest discover -s tests -v
+</code></pre>
+<h2 id="personal-explanation-and-review">Personal explanation and review</h2>
+<ul>
+<li>Input / Process / Output / Boundary or Error Case:</li>
+<li>Actual contribution versus AI/shared work:</li>
+<li>AI prompt, accepted/rejected advice, reason and hand-calculation check:</li>
+<li>Non-author review findings, corrections and retest:</li>
+<li>Personal reflection and remaining issues:</li>
+</ul>
+<p>Current tests pass. Preserve their historical attribution; write a personal Red
+only for a genuine unmet behavior, rather than changing correct code to fail.</p></body>

@@ -12,6 +12,7 @@ from modules.course_filter import (
     check_course_feasibility, check_credit_range, filter_courses, validate_preferences,
 )
 from modules.scheduling import PERIODS, validate_period_times
+from modules.schedule_search import DEFAULT_WEIGHTS, render_weekly_grid, search_best_schedules
 from modules.timetable import (
     build_timetable, find_course_slots, find_free_slots, get_cell, get_day,
     summarize_timetable,
@@ -218,13 +219,7 @@ def timetable_menu(data):
             if choice == '0':
                 return
             if choice == '1':
-                print('節次 | 星期1 | 星期2 | 星期3 | 星期4 | 星期5 | 星期6 | 星期7')
-                for period, row in zip(PERIODS, grid):
-                    labels = []
-                    for cell in row:
-                        occupants = [] if cell is None else cell.get('items', [cell])
-                        labels.append(' / '.join(f'{c["id"]} {c["name"]}' for c in occupants) or '-')
-                    print(period + ' | ' + ' | '.join(labels))
+                print_course_grid(grid)
             elif choice == '2':
                 show_timetable_result(get_day(grid, int(input('星期（1～7）：'))))
             elif choice == '3':
@@ -361,8 +356,8 @@ def activity_menu(data, directory):
             print(f'輸入錯誤：{error}')
 
 
-def read_credit_limits():
-    """Collect optional limits and reuse F5 validation before credit processing."""
+def read_credit_limits(allow_zero_min=False):
+    """Collect bounds; F7 additionally permits an explicit zero minimum."""
     limits = {}
     for key, label in (('min_credits', '最低學分'), ('max_credits', '最高學分')):
         text = input(f'{label}（留空不限）：').strip()
@@ -371,7 +366,10 @@ def read_credit_limits():
                 limits[key] = int(text)
             except ValueError:
                 raise ValueError(f'{label}請輸入整數。') from None
-    errors = validate_preferences(limits)
+    checked = dict(limits)
+    if allow_zero_min and checked.get('min_credits') == 0:
+        checked.pop('min_credits')
+    errors = validate_preferences(checked)
     if errors:
         raise ValueError('\n'.join(errors))
     return limits
@@ -430,6 +428,115 @@ def course_filter_menu(data):
             print(f'輸入錯誤：{error}')
 
 
+def print_course_grid(grid):
+    """Display the shared F3 grid, retaining multiple occupants in each cell."""
+    print('節次 | 星期1 | 星期2 | 星期3 | 星期4 | 星期5 | 星期6 | 星期7')
+    for period, row in zip(PERIODS, grid):
+        labels = []
+        for cell in row:
+            occupants = [] if cell is None else cell.get('items', [cell])
+            labels.append(' / '.join(f'{c["id"]} {c["name"]}' for c in occupants) or '-')
+        print(period + ' | ' + ' | '.join(labels))
+
+
+def show_search_result(result):
+    """Explain search failures or show ranked complete course recommendations."""
+    if not result['ok']:
+        print('\n'.join(result['errors']))
+    details = result['data']
+    if details is not None:
+        print(f'可行課表總數：{details["total_feasible"]}')
+        for excluded in details['excluded_courses']:
+            print(f'排除 {excluded["course_id"]}：' + '；'.join(excluded['reasons']))
+        for rank, schedule in enumerate(details['schedules'], 1):
+            print(f'第 {rank} 名，分數：{schedule["score"]}，總學分：{schedule["total_credits"]}')
+            print('完整課程：' + (', '.join(schedule['course_ids']) or '無'))
+            stats = schedule['stats']
+            print(f'到校天數：{stats["days_attended"]}，空堂：{stats["gap_periods"]}，'
+                  f'早課節數：{stats["early_periods_count"]}，'
+                  f'偏好課程：{stats["preferred_matched"]}/{stats["preferred_total"]}')
+            print_course_grid(render_weekly_grid(schedule['courses']))
+    print('搜尋結果尚未加選或存檔；原已選課保留。活動作為時間限制，表格與評分顯示課程。')
+
+
+def read_search_weights():
+    """Collect optional numeric overrides; core validation checks finite values."""
+    weights = {}
+    for key, label in (('fewer_days', '減少到校天數'), ('fewer_gaps', '減少空堂'),
+                       ('avoid_early', '避免早課'), ('concentration', '集中上課'),
+                       ('preferred_courses', '偏好課程')):
+        text = input(f'{label}權重（留空為 {DEFAULT_WEIGHTS[key]}）：').strip()
+        if text:
+            try:
+                weights[key] = float(text)
+            except ValueError:
+                raise ValueError('權重請輸入數字。') from None
+    return weights
+
+
+def schedule_search_menu(data):
+    """Collect F7 requirements; only recommendation results are displayed."""
+    while True:
+        print('\n最佳課表搜尋\n1. 搜尋完整課表（保留已選課）\n0. 返回')
+        choice = input('請選擇：').strip()
+        if choice == '0':
+            return
+        if choice != '1':
+            print('無效選項。')
+            continue
+        try:
+            student = input('學號：').strip()
+            required = read_items('必修課程代號（逗號分隔；留空無新增必修）：')
+            candidates = read_items('候選選修課程代號（逗號分隔；留空無新增選修）：')
+            limits = read_credit_limits(allow_zero_min=True)
+            forbidden = read_slots()
+            preferred = read_items('偏好課程代號（逗號分隔；留空無）：')
+            early = read_items('視為早課的節次（逗號分隔；留空為 1）：') or ['1']
+            weights = read_search_weights()
+            text = input('顯示前幾名（留空為 5；0 只顯示總數）：').strip()
+            try:
+                limit = int(text) if text else 5
+            except ValueError:
+                raise ValueError('顯示名次請輸入整數。') from None
+            related = [activity for activity in data['activities']
+                       if activity['status'] == 'scheduled' and student in activity['participant_ids']]
+            week, times = None, None
+            if related:
+                week = input('查詢週星期一（YYYY-MM-DD；留空檢查所有已參加活動）：').strip() or None
+                times = read_period_times(dict(activities=related))
+            result = search_best_schedules(
+                data, required_course_ids=required, candidate_course_ids=candidates,
+                min_credits=limits.get('min_credits', 0), max_credits=limits.get('max_credits'),
+                forbidden_slots=forbidden,
+                preferences=dict(preferred_course_ids=preferred, early_periods=early),
+                weights=weights, student_id=student, period_times=times,
+                week_start=week, limit=limit,
+            )
+            show_search_result(result)
+        except ValueError as error:
+            print(f'輸入錯誤：{error}')
+
+
+def f7_demo(data_dir=None):
+    """Run a read-only sample via the shared loader, independent of cwd."""
+    directory = Path(data_dir) if data_dir is not None else Path(__file__).resolve().parent / 'data'
+    data, errors = load_system(directory)
+    if errors:
+        print('無法載入資料；原檔保留。\n' + '\n'.join(errors))
+        return
+    print('F7 最佳課表示範（唯讀；使用前 8 門課程，顯示前 5 名）')
+    student = data['students'][0]['student_id'] if data['students'] else None
+    # No synthetic school clocks are invented for a noninteractive demonstration.
+    if any(a['status'] == 'scheduled' and student in a['participant_ids'] for a in data['activities']):
+        print('已有參加活動，請執行 python main.py，選 7 並提供實際節次時間。')
+        return
+    result = search_best_schedules(
+        data, candidate_course_ids=[c['course_id'] for c in data['courses'][:8]],
+        student_id=student, min_credits=3 if data['courses'] else 0, max_credits=9, limit=5,
+    )
+    show_search_result(result)
+
+
 def main(data_dir=None):
     """Start the CLI; data_dir is injectable for isolated tests and demonstrations."""
     directory = Path(data_dir) if data_dir is not None else Path(__file__).resolve().parent / 'data'
@@ -441,7 +548,8 @@ def main(data_dir=None):
     try:
         while True:
             print('\n學生選課與校園規劃系統\n1. 課程管理\n2. 學生管理\n3. 選課檢查與加選\n'
-                  '4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n0. 離開')
+                  '4. 個人課表與空閒查詢\n5. 活動與教室配置\n6. 課程篩選與可行性檢查\n'
+                  '7. 最佳課表搜尋\n0. 離開')
             choice = input('請選擇：').strip()
             if choice == '0':
                 return
@@ -455,6 +563,8 @@ def main(data_dir=None):
                 activity_menu(data, directory)
             elif choice == '6':
                 course_filter_menu(data)
+            elif choice == '7':
+                schedule_search_menu(data)
             else:
                 print('無效選項。')
     except (EOFError, KeyboardInterrupt):

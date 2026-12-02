@@ -1,0 +1,50 @@
+Command: python -B -X utf8 -m unittest tests.test_f7 tests.test_f7_enrolled tests.test_f7_cli -v
+test_activity_conflict_with_fixed_course_has_no_solution (tests.test_f7.F7ActivityTests.test_activity_conflict_with_fixed_course_has_no_solution) ... ok
+test_activity_is_only_applied_to_its_week (tests.test_f7.F7ActivityTests.test_activity_is_only_applied_to_its_week) ... ok
+test_cancelled_or_other_students_activity_needs_no_clocks (tests.test_f7.F7ActivityTests.test_cancelled_or_other_students_activity_needs_no_clocks) ... ok
+test_missing_clocks_invalid_date_and_nonmonday_are_errors (tests.test_f7.F7ActivityTests.test_missing_clocks_invalid_date_and_nonmonday_are_errors) ... ok
+test_participating_activity_blocks_partial_overlap (tests.test_f7.F7ActivityTests.test_participating_activity_blocks_partial_overlap) ... ok
+test_touching_activity_does_not_overlap (tests.test_f7.F7ActivityTests.test_touching_activity_does_not_overlap) ... ok
+test_grid_rejects_overwriting_conflicting_courses (tests.test_f7.F7ScoringTests.test_grid_rejects_overwriting_conflicting_courses) ... ok
+test_grid_uses_correct_sunday_last_period (tests.test_f7.F7ScoringTests.test_grid_uses_correct_sunday_last_period) ... ok
+test_metrics_and_default_weighted_score (tests.test_f7.F7ScoringTests.test_metrics_and_default_weighted_score) ... ok
+test_weight_change_reverses_first_choice (tests.test_f7.F7ScoringTests.test_weight_change_reverses_first_choice) ... ok
+test_zero_and_large_finite_weights_keep_finite_scores (tests.test_f7.F7ScoringTests.test_zero_and_large_finite_weights_keep_finite_scores) ... ok
+test_empty_catalogue_and_zero_limit (tests.test_f7.F7SearchTests.test_empty_catalogue_and_zero_limit) ... ok
+test_enrolled_courses_are_included_in_complete_results (tests.test_f7.F7SearchTests.test_enrolled_courses_are_included_in_complete_results) ... ok
+test_enrolled_required_course_counts_once_even_when_full (tests.test_f7.F7SearchTests.test_enrolled_required_course_counts_once_even_when_full) ... ok
+test_exact_credit_boundary_and_duplicate_ids (tests.test_f7.F7SearchTests.test_exact_credit_boundary_and_duplicate_ids) ... ok
+test_existing_credits_prevent_exceeding_student_limit (tests.test_f7.F7SearchTests.test_existing_credits_prevent_exceeding_student_limit) ... ok
+test_explicit_credit_limit_cannot_override_student_limit (tests.test_f7.F7SearchTests.test_explicit_credit_limit_cannot_override_student_limit) ... ok
+test_fixed_course_conflicts_produce_no_solution_and_reasons (tests.test_f7.F7SearchTests.test_fixed_course_conflicts_produce_no_solution_and_reasons) ... ok
+test_full_and_forbidden_candidates_are_excluded (tests.test_f7.F7SearchTests.test_full_and_forbidden_candidates_are_excluded) ... ok
+test_limit_does_not_change_feasible_count (tests.test_f7.F7SearchTests.test_limit_does_not_change_feasible_count) ... ok
+test_matches_independent_exhaustive_oracle (tests.test_f7.F7SearchTests.test_matches_independent_exhaustive_oracle) ... ok
+test_no_solution_explains_unattainable_minimum (tests.test_f7.F7SearchTests.test_no_solution_explains_unattainable_minimum) ... ok
+test_required_courses_are_always_present (tests.test_f7.F7SearchTests.test_required_courses_are_always_present) ... ok
+test_required_full_or_conflicting_courses_are_infeasible (tests.test_f7.F7SearchTests.test_required_full_or_conflicting_courses_are_infeasible) ... ok
+test_search_preserves_inputs_and_returns_independent_copies (tests.test_f7.F7SearchTests.test_search_preserves_inputs_and_returns_independent_copies) ... ok
+test_bad_course_fields_are_reported (tests.test_f7.F7ValidationTests.test_bad_course_fields_are_reported) ... ok
+test_bad_enrollment_records_are_reported (tests.test_f7.F7ValidationTests.test_bad_enrollment_records_are_reported) ... ok
+test_bad_preferences_slots_and_limits_are_reported (tests.test_f7.F7ValidationTests.test_bad_preferences_slots_and_limits_are_reported) ... ok
+test_bad_student_credit_limit_is_reported (tests.test_f7.F7ValidationTests.test_bad_student_credit_limit_is_reported) ... ok
+test_direct_scoring_and_grid_reject_invalid_courses (tests.test_f7.F7ValidationTests.test_direct_scoring_and_grid_reject_invalid_courses) ... ok
+test_direct_scoring_rejects_invalid_weights (tests.test_f7.F7ValidationTests.test_direct_scoring_rejects_invalid_weights) ... ok
+test_nonfinite_and_invalid_weights_are_rejected (tests.test_f7.F7ValidationTests.test_nonfinite_and_invalid_weights_are_rejected) ... ok
+test_request_identifiers_reject_wrong_containers (tests.test_f7.F7ValidationTests.test_request_identifiers_reject_wrong_containers) ... ok
+test_unknown_ids_and_contradictory_bounds_are_reported (tests.test_f7.F7ValidationTests.test_unknown_ids_and_contradictory_bounds_are_reported) ... ok
+test_candidate_clashing_with_enrolled_course_is_excluded (tests.test_f7_enrolled.TestF7EnrolledCourses.test_candidate_clashing_with_enrolled_course_is_excluded) ... ok
+test_activity_constraints_accept_explicit_week_and_clocks (tests.test_f7_cli.F7CliTests.test_activity_constraints_accept_explicit_week_and_clocks) ... ok
+test_cancel_invalid_option_and_eof (tests.test_f7_cli.F7CliTests.test_cancel_invalid_option_and_eof) ... ok
+test_enrolled_required_is_retained_and_survives_restart (tests.test_f7_cli.F7CliTests.test_enrolled_required_is_retained_and_survives_restart) ... ok
+test_invalid_numbers_recover_to_search_menu (tests.test_f7_cli.F7CliTests.test_invalid_numbers_recover_to_search_menu) ... ok
+test_legacy_module_demo_runs_from_another_directory (tests.test_f7_cli.F7CliTests.test_legacy_module_demo_runs_from_another_directory) ... ok
+test_no_solution_reports_reason_and_excluded_courses (tests.test_f7_cli.F7CliTests.test_no_solution_reports_reason_and_excluded_courses) ... ok
+test_search_displays_ranked_complete_grid_without_saving (tests.test_f7_cli.F7CliTests.test_search_displays_ranked_complete_grid_without_saving) ... ok
+test_unknown_student_and_invalid_weight_preserve_files (tests.test_f7_cli.F7CliTests.test_unknown_student_and_invalid_weight_preserve_files) ... ok
+test_unrelated_activity_does_not_require_clocks (tests.test_f7_cli.F7CliTests.test_unrelated_activity_does_not_require_clocks) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.281s
+
+OK

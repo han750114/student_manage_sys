@@ -1,0 +1,270 @@
+test_activity_id_does_not_match_course_query (test_activity_timetable.ActivityTimetableTests.test_activity_id_does_not_match_course_query) ... ok
+test_activity_only_in_its_week (test_activity_timetable.ActivityTimetableTests.test_activity_only_in_its_week) ... ok
+test_activity_requires_week_and_explicit_mapping (test_activity_timetable.ActivityTimetableTests.test_activity_requires_week_and_explicit_mapping) ... ok
+test_adjacent_activity_does_not_occupy_previous_period (test_activity_timetable.ActivityTimetableTests.test_adjacent_activity_does_not_occupy_previous_period) ... ok
+test_build_preserves_inputs_and_mapping (test_activity_timetable.ActivityTimetableTests.test_build_preserves_inputs_and_mapping) ... ok
+test_cancelled_activity_not_displayed (test_activity_timetable.ActivityTimetableTests.test_cancelled_activity_not_displayed) ... ok
+test_course_activity_collision_reports_error_without_overwriting_course (test_activity_timetable.ActivityTimetableTests.test_course_activity_collision_reports_error_without_overwriting_course) ... ok
+test_invalid_date_week_and_cross_midnight_are_errors (test_activity_timetable.ActivityTimetableTests.test_invalid_date_week_and_cross_midnight_are_errors) ... ok
+test_invalid_records_and_queries_return_errors (test_activity_timetable.ActivityTimetableTests.test_invalid_records_and_queries_return_errors) ... ok
+test_mapping_must_cover_all_periods_in_order (test_activity_timetable.ActivityTimetableTests.test_mapping_must_cover_all_periods_in_order) ... ok
+test_nonoverlapping_activities_in_same_period_are_both_retained (test_activity_timetable.ActivityTimetableTests.test_nonoverlapping_activities_in_same_period_are_both_retained) ... ok
+test_other_students_activity_not_displayed (test_activity_timetable.ActivityTimetableTests.test_other_students_activity_not_displayed) ... ok
+test_overlapping_activities_report_all_pairs (test_activity_timetable.ActivityTimetableTests.test_overlapping_activities_report_all_pairs) ... ok
+test_partial_overlap_occupies_period_and_blocks_free_run (test_activity_timetable.ActivityTimetableTests.test_partial_overlap_occupies_period_and_blocks_free_run) ... ok
+test_summary_counts_classes_and_excludes_activity_from_gaps (test_activity_timetable.ActivityTimetableTests.test_summary_counts_classes_and_excludes_activity_from_gaps) ... ok
+test_week_includes_sunday_and_excludes_next_monday (test_activity_timetable.ActivityTimetableTests.test_week_includes_sunday_and_excludes_next_monday) ... ok
+test_atomic_failure_preserves_file (test_cli_storage.CliTests.test_atomic_failure_preserves_file) ... ok
+test_cancel_delete (test_cli_storage.CliTests.test_cancel_delete) ... ok
+test_corrupt_file_preserved (test_cli_storage.CliTests.test_corrupt_file_preserved) ... ok
+test_course_crud_restart (test_cli_storage.CliTests.test_course_crud_restart) ... ok
+test_ctrl_c (test_cli_storage.CliTests.test_ctrl_c) ... ok
+test_duplicate_enrollment (test_cli_storage.CliTests.test_duplicate_enrollment) ... ok
+test_eof (test_cli_storage.CliTests.test_eof) ... ok
+test_invalid_number_recovers (test_cli_storage.CliTests.test_invalid_number_recovers) ... ok
+test_invalid_option_recovers (test_cli_storage.CliTests.test_invalid_option_recovers) ... ok
+test_invalid_record_blocks_session (test_cli_storage.CliTests.test_invalid_record_blocks_session) ... ok
+test_invalid_reference (test_cli_storage.CliTests.test_invalid_reference) ... ok
+test_missing_file (test_cli_storage.CliTests.test_missing_file) ... ok
+test_save_failure_preserves_memory (test_cli_storage.CliTests.test_save_failure_preserves_memory) ... ok
+test_student_crud_restart (test_cli_storage.CliTests.test_student_crud_restart) ... ok
+test_unicode_round_trip (test_cli_storage.CliTests.test_unicode_round_trip) ... ok
+test_wrong_top_level (test_cli_storage.CliTests.test_wrong_top_level) ... ok
+test_bad_course_object (test_f1.F1Tests.test_bad_course_object) ... ok
+test_classroom_objects_accepted (test_f1.F1Tests.test_classroom_objects_accepted) ... ok
+test_course_add_does_not_mutate_input (test_f1.F1Tests.test_course_add_does_not_mutate_input) ... ok
+test_course_delete_uses_enrollments (test_f1.F1Tests.test_course_delete_uses_enrollments) ... ok
+test_course_update_cannot_change_id (test_f1.F1Tests.test_course_update_cannot_change_id) ... ok
+test_delete_without_enrollment_data_fails_closed (test_f1.F1Tests.test_delete_without_enrollment_data_fails_closed) ... ok
+test_invalid_slots_return_errors (test_f1.F1Tests.test_invalid_slots_return_errors) ... ok
+test_invalid_update_preserves_original (test_f1.F1Tests.test_invalid_update_preserves_original) ... ok
+test_legacy_filter_dictionary (test_f1.F1Tests.test_legacy_filter_dictionary) ... ok
+test_remaining_capacity_uses_enrollments (test_f1.F1Tests.test_remaining_capacity_uses_enrollments) ... ok
+test_student_add_does_not_mutate_input (test_f1.F1Tests.test_student_add_does_not_mutate_input) ... ok
+test_student_delete_uses_enrollments (test_f1.F1Tests.test_student_delete_uses_enrollments) ... ok
+test_student_update_cannot_change_id (test_f1.F1Tests.test_student_update_cannot_change_id) ... ok
+test_unknown_field_rejected (test_f1.F1Tests.test_unknown_field_rejected) ... ok
+test_update_does_not_mutate_input (test_f1.F1Tests.test_update_does_not_mutate_input) ... ok
+test_active_activity_requires_explicit_period_times (test_f2.TestF2CourseChecker.test_active_activity_requires_explicit_period_times) ... ok
+test_activity_reports_student_and_room_conflicts (test_f2.TestF2CourseChecker.test_activity_reports_student_and_room_conflicts) ... ok
+test_add_returns_independent_enrollment_list (test_f2.TestF2CourseChecker.test_add_returns_independent_enrollment_list) ... ok
+test_adjacent_activity_end_does_not_conflict (test_f2.TestF2CourseChecker.test_adjacent_activity_end_does_not_conflict) ... ok
+test_adjacent_course_periods_do_not_conflict (test_f2.TestF2CourseChecker.test_adjacent_course_periods_do_not_conflict) ... ok
+test_cancelled_activity_does_not_conflict (test_f2.TestF2CourseChecker.test_cancelled_activity_does_not_conflict) ... ok
+test_checker_wrapper_uses_explicit_enrollments (test_f2.TestF2CourseChecker.test_checker_wrapper_uses_explicit_enrollments) ... ok
+test_conflicts_sort_by_day_then_custom_period_order (test_f2.TestF2CourseChecker.test_conflicts_sort_by_day_then_custom_period_order) ... ok
+test_constructor_and_check_preserve_all_inputs (test_f2.TestF2CourseChecker.test_constructor_and_check_preserve_all_inputs) ... ok
+test_course_and_activity_same_slot_are_both_reported (test_f2.TestF2CourseChecker.test_course_and_activity_same_slot_are_both_reported) ... ok
+test_course_with_no_other_students_has_all_seats (test_f2.TestF2CourseChecker.test_course_with_no_other_students_has_all_seats) ... ok
+test_dangling_enrollment_reports_error (test_f2.TestF2CourseChecker.test_dangling_enrollment_reports_error) ... ok
+test_duplicate_selection_is_rejected_without_changes (test_f2.TestF2CourseChecker.test_duplicate_selection_is_rejected_without_changes) ... ok
+test_enrollments_drive_all_three_restrictions (test_f2.TestF2CourseChecker.test_enrollments_drive_all_three_restrictions) ... ok
+test_exact_credit_limit_is_allowed (test_f2.TestF2CourseChecker.test_exact_credit_limit_is_allowed) ... ok
+test_invalid_activity_does_not_raise (test_f2.TestF2CourseChecker.test_invalid_activity_does_not_raise) ... ok
+test_invalid_course_reports_error (test_f2.TestF2CourseChecker.test_invalid_course_reports_error) ... ok
+test_last_seat_is_allowed (test_f2.TestF2CourseChecker.test_last_seat_is_allowed) ... ok
+test_missing_enrollment_store_is_rejected (test_f2.TestF2CourseChecker.test_missing_enrollment_store_is_rejected) ... ok
+test_multiple_meetings_count_course_credits_once (test_f2.TestF2CourseChecker.test_multiple_meetings_count_course_credits_once) ... ok
+test_room_conflict_without_student_overlap (test_f2.TestF2CourseChecker.test_room_conflict_without_student_overlap) ... ok
+test_same_period_different_weekday_is_allowed (test_f2.TestF2CourseChecker.test_same_period_different_weekday_is_allowed) ... ok
+test_same_room_slot_reports_all_occupying_courses (test_f2.TestF2CourseChecker.test_same_room_slot_reports_all_occupying_courses) ... ok
+test_same_slot_reports_every_course (test_f2.TestF2CourseChecker.test_same_slot_reports_every_course) ... ok
+test_successful_check_does_not_claim_saved_selection (test_f2.TestF2CourseChecker.test_successful_check_does_not_claim_saved_selection) ... ok
+test_sunday_last_period (test_f2.TestF2CourseChecker.test_sunday_last_period) ... ok
+test_unknown_student_and_course (test_f2.TestF2CourseChecker.test_unknown_student_and_course) ... ok
+test_zero_current_credits (test_f2.TestF2CourseChecker.test_zero_current_credits) ... ok
+test_activity_unknown_participant_and_room_are_load_errors (test_f2_f3_integration.Iteration2IntegrationTests.test_activity_unknown_participant_and_room_are_load_errors) ... ok
+test_check_only_does_not_persist (test_f2_f3_integration.Iteration2IntegrationTests.test_check_only_does_not_persist) ... ok
+test_dated_activity_cli_uses_explicit_times (test_f2_f3_integration.Iteration2IntegrationTests.test_dated_activity_cli_uses_explicit_times) ... ok
+test_failed_cli_save_does_not_show_selected_course (test_f2_f3_integration.Iteration2IntegrationTests.test_failed_cli_save_does_not_show_selected_course) ... ok
+test_failed_selection_preserves_files (test_f2_f3_integration.Iteration2IntegrationTests.test_failed_selection_preserves_files) ... ok
+test_invalid_activity_blocks_writable_session_and_preserves_file (test_f2_f3_integration.Iteration2IntegrationTests.test_invalid_activity_blocks_writable_session_and_preserves_file) ... ok
+test_invalid_times_return_to_main_without_changing_files (test_f2_f3_integration.Iteration2IntegrationTests.test_invalid_times_return_to_main_without_changing_files) ... ok
+test_save_failure_preserves_selection_memory_and_file (test_f2_f3_integration.Iteration2IntegrationTests.test_save_failure_preserves_selection_memory_and_file) ... ok
+test_selection_checks_activity_and_room_in_cli (test_f2_f3_integration.Iteration2IntegrationTests.test_selection_checks_activity_and_room_in_cli) ... ok
+test_selection_cli_restart_and_timetable (test_f2_f3_integration.Iteration2IntegrationTests.test_selection_cli_restart_and_timetable) ... ok
+test_timetable_queries_and_invalid_input_recovery (test_f2_f3_integration.Iteration2IntegrationTests.test_timetable_queries_and_invalid_input_recovery) ... ok
+test_build_timetable_grid (test_f3.TestF3Timetable.test_build_timetable_grid)
+測試 1: 驗證 12 節次 x 7 天課表二維矩陣建立與特有節次 'a' (第 10 節) ... ok
+test_find_consecutive_three_free_slots (test_f3.TestF3Timetable.test_find_consecutive_three_free_slots)
+測試 2: 驗收條件 - 測試連續三節空堂與指定時間區間查詢 ... ok
+test_nonexistent_student (test_f3.TestF3Timetable.test_nonexistent_student)
+測試 4: 錯誤輸入 - 查詢不存在的學生 ... ok
+test_summarize_timetable (test_f3.TestF3Timetable.test_summarize_timetable)
+測試 3: 驗證每日上課節數、每週總學分與空堂數統計 ... ok
+test_add_duplicate_id (test_f4.TestActivityManagement.test_add_duplicate_id) ... ok
+test_add_invalid_time (test_f4.TestActivityManagement.test_add_invalid_time) ... ok
+test_add_participants_equal_to_capacity_is_allowed (test_f4.TestActivityManagement.test_add_participants_equal_to_capacity_is_allowed) ... ok
+test_add_participants_over_capacity (test_f4.TestActivityManagement.test_add_participants_over_capacity) ... ok
+test_add_returns_new_list_and_keeps_input (test_f4.TestActivityManagement.test_add_returns_new_list_and_keeps_input) ... ok
+test_add_room_clash_is_rejected (test_f4.TestActivityManagement.test_add_room_clash_is_rejected) ... ok
+test_add_unknown_room (test_f4.TestActivityManagement.test_add_unknown_room) ... ok
+test_add_unknown_student (test_f4.TestActivityManagement.test_add_unknown_student) ... ok
+test_cancel_marks_cancelled_without_deleting (test_f4.TestActivityManagement.test_cancel_marks_cancelled_without_deleting) ... ok
+test_cancel_unknown_or_twice (test_f4.TestActivityManagement.test_cancel_unknown_or_twice) ... ok
+test_cancelled_activity_frees_the_room (test_f4.TestActivityManagement.test_cancelled_activity_frees_the_room) ... ok
+test_update_cancelled_activity_is_rejected (test_f4.TestActivityManagement.test_update_cancelled_activity_is_rejected) ... ok
+test_update_cannot_change_id_or_unknown (test_f4.TestActivityManagement.test_update_cannot_change_id_or_unknown) ... ok
+test_update_into_course_clash_is_rejected (test_f4.TestActivityManagement.test_update_into_course_clash_is_rejected) ... ok
+test_update_time_without_self_conflict (test_f4.TestActivityManagement.test_update_time_without_self_conflict) ... ok
+test_activity_clash_same_room_same_date (test_f4.TestCheckRoom.test_activity_clash_same_room_same_date) ... ok
+test_activity_is_not_compared_with_itself (test_f4.TestCheckRoom.test_activity_is_not_compared_with_itself) ... ok
+test_activity_on_other_date_is_not_a_clash (test_f4.TestCheckRoom.test_activity_on_other_date_is_not_a_clash) ... ok
+test_all_problems_reported_together (test_f4.TestCheckRoom.test_all_problems_reported_together) ... ok
+test_cancelled_activity_does_not_hold_the_room (test_f4.TestCheckRoom.test_cancelled_activity_does_not_hold_the_room) ... ok
+test_capacity_exactly_equal_is_allowed (test_f4.TestCheckRoom.test_capacity_exactly_equal_is_allowed) ... ok
+test_course_clash_reports_every_period (test_f4.TestCheckRoom.test_course_clash_reports_every_period) ... ok
+test_course_in_other_room_is_ignored (test_f4.TestCheckRoom.test_course_in_other_room_is_ignored) ... ok
+test_inputs_are_not_modified (test_f4.TestCheckRoom.test_inputs_are_not_modified) ... ok
+test_invalid_capacity (test_f4.TestCheckRoom.test_invalid_capacity) ... ok
+test_missing_equipment_listed_one_by_one (test_f4.TestCheckRoom.test_missing_equipment_listed_one_by_one) ... ok
+test_missing_period_times_is_an_error_not_a_crash (test_f4.TestCheckRoom.test_missing_period_times_is_an_error_not_a_crash) ... ok
+test_room_too_small (test_f4.TestCheckRoom.test_room_too_small) ... ok
+test_room_without_equipment_field (test_f4.TestCheckRoom.test_room_without_equipment_field) ... ok
+test_suitable_room_has_no_errors (test_f4.TestCheckRoom.test_suitable_room_has_no_errors) ... ok
+test_touching_activity_is_not_a_clash (test_f4.TestCheckRoom.test_touching_activity_is_not_a_clash) ... ok
+test_course_clash_removes_room (test_f4.TestFindAvailableClassrooms.test_course_clash_removes_room) ... ok
+test_inputs_are_not_modified (test_f4.TestFindAvailableClassrooms.test_inputs_are_not_modified) ... ok
+test_lists_usable_rooms_smallest_first (test_f4.TestFindAvailableClassrooms.test_lists_usable_rooms_smallest_first) ... ok
+test_no_room_fits_lists_every_unmet_condition (test_f4.TestFindAvailableClassrooms.test_no_room_fits_lists_every_unmet_condition) ... ok
+test_only_one_room_fits (test_f4.TestFindAvailableClassrooms.test_only_one_room_fits) ... ok
+test_unusable_rooms_keep_their_reasons (test_f4.TestFindAvailableClassrooms.test_unusable_rooms_keep_their_reasons) ... ok
+test_find_by_date_room_status_and_student (test_f4.TestRegistrationAndSearch.test_find_by_date_room_status_and_student) ... ok
+test_find_invalid_filters (test_f4.TestRegistrationAndSearch.test_find_invalid_filters) ... ok
+test_find_without_filters_sorted_by_date_and_time (test_f4.TestRegistrationAndSearch.test_find_without_filters_sorted_by_date_and_time) ... ok
+test_many_students_until_full (test_f4.TestRegistrationAndSearch.test_many_students_until_full) ... ok
+test_register_adds_student_and_keeps_input (test_f4.TestRegistrationAndSearch.test_register_adds_student_and_keeps_input) ... ok
+test_register_cancelled_activity (test_f4.TestRegistrationAndSearch.test_register_cancelled_activity) ... ok
+test_register_duplicate (test_f4.TestRegistrationAndSearch.test_register_duplicate) ... ok
+test_register_unknown_activity_or_student (test_f4.TestRegistrationAndSearch.test_register_unknown_activity_or_student) ... ok
+test_activity_add_register_restart_and_timetable (test_f4_f5_cli.F4F5CliTests.test_activity_add_register_restart_and_timetable) ... ok
+test_activity_cancel_persists_and_disappears_from_timetable (test_f4_f5_cli.F4F5CliTests.test_activity_cancel_persists_and_disappears_from_timetable) ... ok
+test_activity_duplicate_does_not_write (test_f4_f5_cli.F4F5CliTests.test_activity_duplicate_does_not_write) ... ok
+test_activity_invalid_capacity_recovers (test_f4_f5_cli.F4F5CliTests.test_activity_invalid_capacity_recovers) ... ok
+test_activity_room_conflict_is_rejected (test_f4_f5_cli.F4F5CliTests.test_activity_room_conflict_is_rejected) ... ok
+test_activity_save_failure_preserves_disk_and_session (test_f4_f5_cli.F4F5CliTests.test_activity_save_failure_preserves_disk_and_session) ... ok
+test_activity_search_invalid_date_recovers (test_f4_f5_cli.F4F5CliTests.test_activity_search_invalid_date_recovers) ... ok
+test_activity_update_preserves_blank_fields_and_can_clear_equipment (test_f4_f5_cli.F4F5CliTests.test_activity_update_preserves_blank_fields_and_can_clear_equipment) ... ok
+test_declining_cancellation_preserves_files (test_f4_f5_cli.F4F5CliTests.test_declining_cancellation_preserves_files) ... ok
+test_f5_credit_check_exact_limits_and_empty_selection (test_f4_f5_cli.F4F5CliTests.test_f5_credit_check_exact_limits_and_empty_selection) ... ok
+test_f5_credit_check_unknown_duplicate_and_contradictory_limits (test_f4_f5_cli.F4F5CliTests.test_f5_credit_check_unknown_duplicate_and_contradictory_limits) ... ok
+test_f5_feasibility_forbidden_slot_and_unknown_student (test_f4_f5_cli.F4F5CliTests.test_f5_feasibility_forbidden_slot_and_unknown_student) ... ok
+test_f5_feasibility_reports_activity_room_conflict (test_f4_f5_cli.F4F5CliTests.test_f5_feasibility_reports_activity_room_conflict) ... ok
+test_f5_feasibility_uses_activity_clocks_without_enrolling (test_f4_f5_cli.F4F5CliTests.test_f5_feasibility_uses_activity_clocks_without_enrolling) ... ok
+test_f5_filter_empty_preferences_lists_all_open_courses (test_f4_f5_cli.F4F5CliTests.test_f5_filter_empty_preferences_lists_all_open_courses) ... ok
+test_f5_filter_marks_preferences_and_mandatory_courses (test_f4_f5_cli.F4F5CliTests.test_f5_filter_marks_preferences_and_mandatory_courses) ... ok
+test_f5_filter_missing_mandatory_is_reported (test_f4_f5_cli.F4F5CliTests.test_f5_filter_missing_mandatory_is_reported) ... ok
+test_f5_invalid_slots_and_preferred_day_recover (test_f4_f5_cli.F4F5CliTests.test_f5_invalid_slots_and_preferred_day_recover) ... ok
+test_feasibility_optional_clocks_preserve_existing_callers (test_f4_f5_cli.F4F5CliTests.test_feasibility_optional_clocks_preserve_existing_callers) ... ok
+test_first_activity_requires_valid_explicit_clocks (test_f4_f5_cli.F4F5CliTests.test_first_activity_requires_valid_explicit_clocks) ... ok
+test_new_submenus_reject_invalid_choices (test_f4_f5_cli.F4F5CliTests.test_new_submenus_reject_invalid_choices) ... ok
+test_registration_last_seat_then_full (test_f4_f5_cli.F4F5CliTests.test_registration_last_seat_then_full) ... ok
+test_room_filter_reports_no_matching_room (test_f4_f5_cli.F4F5CliTests.test_room_filter_reports_no_matching_room) ... ok
+test_room_filter_shows_equipment_and_course_rejections_without_saving (test_f4_f5_cli.F4F5CliTests.test_room_filter_shows_equipment_and_course_rejections_without_saving) ... ok
+test_campus_week_with_ten_activities (test_f4_simulation.TestF4AcceptanceSimulation.test_campus_week_with_ten_activities) ... ok
+test_adjacent_period_is_not_treated_as_unavailable (test_f5.TestF5Boundary.test_adjacent_period_is_not_treated_as_unavailable) ... ok
+test_course_full_exactly_at_capacity_is_excluded (test_f5.TestF5Boundary.test_course_full_exactly_at_capacity_is_excluded) ... ok
+test_credit_total_exactly_equals_max (test_f5.TestF5Boundary.test_credit_total_exactly_equals_max) ... ok
+test_credit_total_exactly_equals_min (test_f5.TestF5Boundary.test_credit_total_exactly_equals_min) ... ok
+test_credit_total_one_above_max (test_f5.TestF5Boundary.test_credit_total_one_above_max) ... ok
+test_credit_total_one_below_min (test_f5.TestF5Boundary.test_credit_total_one_below_min) ... ok
+test_empty_course_list_returns_empty_result (test_f5.TestF5Boundary.test_empty_course_list_returns_empty_result) ... ok
+test_empty_credit_selection_below_min_reports_zero_total (test_f5.TestF5Boundary.test_empty_credit_selection_below_min_reports_zero_total) ... ok
+test_empty_credit_selection_with_no_min_has_no_errors (test_f5.TestF5Boundary.test_empty_credit_selection_with_no_min_has_no_errors) ... ok
+test_enrollments_for_other_courses_do_not_fill_course (test_f5.TestF5Boundary.test_enrollments_for_other_courses_do_not_fill_course) ... ok
+test_last_seat_still_available (test_f5.TestF5Boundary.test_last_seat_still_available) ... ok
+test_mandatory_course_outside_desired_list_is_kept (test_f5.TestF5Boundary.test_mandatory_course_outside_desired_list_is_kept) ... ok
+test_min_equal_to_max_is_valid (test_f5.TestF5Boundary.test_min_equal_to_max_is_valid) ... ok
+test_one_blocked_period_excludes_multi_slot_course (test_f5.TestF5Boundary.test_one_blocked_period_excludes_multi_slot_course) ... ok
+test_preferred_day_without_match_does_not_exclude (test_f5.TestF5Boundary.test_preferred_day_without_match_does_not_exclude) ... ok
+test_preferred_days_boundary_values_1_and_7_are_valid (test_f5.TestF5Boundary.test_preferred_days_boundary_values_1_and_7_are_valid) ... ok
+test_sunday_period_c_unavailable_slot_matches (test_f5.TestF5Boundary.test_sunday_period_c_unavailable_slot_matches) ... ok
+test_bool_and_string_credit_limits_are_rejected (test_f5.TestF5ErrorAndConflict.test_bool_and_string_credit_limits_are_rejected) ... ok
+test_credit_range_rejects_non_list (test_f5.TestF5ErrorAndConflict.test_credit_range_rejects_non_list) ... ok
+test_credit_total_above_max_returns_reason (test_f5.TestF5ErrorAndConflict.test_credit_total_above_max_returns_reason) ... ok
+test_credit_total_below_min_returns_reason (test_f5.TestF5ErrorAndConflict.test_credit_total_below_min_returns_reason)
+Scenario 2: minimum credits cannot be satisfied. ... ok
+test_feasibility_does_not_modify_snapshot (test_f5.TestF5ErrorAndConflict.test_feasibility_does_not_modify_snapshot) ... ok
+test_feasibility_exceeding_student_credit_limit (test_f5.TestF5ErrorAndConflict.test_feasibility_exceeding_student_credit_limit) ... ok
+test_feasibility_rejects_duplicate_selection (test_f5.TestF5ErrorAndConflict.test_feasibility_rejects_duplicate_selection) ... ok
+test_feasibility_rejects_full_course (test_f5.TestF5ErrorAndConflict.test_feasibility_rejects_full_course) ... ok
+test_feasibility_rejects_invalid_constraints_before_checking (test_f5.TestF5ErrorAndConflict.test_feasibility_rejects_invalid_constraints_before_checking) ... ok
+test_feasibility_rejects_time_conflict_with_selected_course (test_f5.TestF5ErrorAndConflict.test_feasibility_rejects_time_conflict_with_selected_course) ... ok
+test_feasibility_rejects_unavailable_slot (test_f5.TestF5ErrorAndConflict.test_feasibility_rejects_unavailable_slot) ... ok
+test_feasibility_rejects_unknown_student_and_course (test_f5.TestF5ErrorAndConflict.test_feasibility_rejects_unknown_student_and_course) ... ok
+test_feasibility_reports_all_failures_together (test_f5.TestF5ErrorAndConflict.test_feasibility_reports_all_failures_together) ... ok
+test_filter_reports_validation_errors_instead_of_courses (test_f5.TestF5ErrorAndConflict.test_filter_reports_validation_errors_instead_of_courses) ... ok
+test_full_course_is_excluded_from_candidates (test_f5.TestF5ErrorAndConflict.test_full_course_is_excluded_from_candidates)
+Scenario 3: a desired course is full. ... ok
+test_invalid_preferences_do_not_modify_inputs (test_f5.TestF5ErrorAndConflict.test_invalid_preferences_do_not_modify_inputs) ... ok
+test_invalid_preferred_days_are_rejected (test_f5.TestF5ErrorAndConflict.test_invalid_preferred_days_are_rejected) ... ok
+test_malformed_unavailable_slot_rejected (test_f5.TestF5ErrorAndConflict.test_malformed_unavailable_slot_rejected) ... ok
+test_min_greater_than_max_is_contradictory (test_f5.TestF5ErrorAndConflict.test_min_greater_than_max_is_contradictory) ... ok
+test_negative_credit_limit_is_rejected (test_f5.TestF5ErrorAndConflict.test_negative_credit_limit_is_rejected) ... ok
+test_non_list_unavailable_slots_rejected (test_f5.TestF5ErrorAndConflict.test_non_list_unavailable_slots_rejected) ... ok
+test_preferences_not_dict_is_rejected (test_f5.TestF5ErrorAndConflict.test_preferences_not_dict_is_rejected) ... ok
+test_scenario_contradictory_desired_course_in_blocked_slot (test_f5.TestF5ErrorAndConflict.test_scenario_contradictory_desired_course_in_blocked_slot)
+Scenario 4: the desired/mandatory course sits in a blocked slot. ... ok
+test_scenario_mandatory_courses_conflict_with_each_other (test_f5.TestF5ErrorAndConflict.test_scenario_mandatory_courses_conflict_with_each_other)
+Scenario 5: two mandatory courses overlap, so one is infeasible. ... ok
+test_zero_credit_limit_is_rejected (test_f5.TestF5ErrorAndConflict.test_zero_credit_limit_is_rejected) ... ok
+test_credit_range_accepts_total_inside_limits (test_f5.TestF5Normal.test_credit_range_accepts_total_inside_limits) ... ok
+test_desired_courses_limit_candidates (test_f5.TestF5Normal.test_desired_courses_limit_candidates) ... ok
+test_feasibility_passes_for_open_free_course (test_f5.TestF5Normal.test_feasibility_passes_for_open_free_course) ... ok
+test_feasibility_passes_with_unrelated_unavailable_slot (test_f5.TestF5Normal.test_feasibility_passes_with_unrelated_unavailable_slot) ... ok
+test_filter_does_not_modify_inputs (test_f5.TestF5Normal.test_filter_does_not_modify_inputs) ... ok
+test_filter_returns_independent_copies (test_f5.TestF5Normal.test_filter_returns_independent_copies) ... ok
+test_mandatory_courses_are_flagged (test_f5.TestF5Normal.test_mandatory_courses_are_flagged) ... ok
+test_no_preferences_returns_every_open_course (test_f5.TestF5Normal.test_no_preferences_returns_every_open_course) ... ok
+test_preferred_days_are_marked_not_enforced (test_f5.TestF5Normal.test_preferred_days_are_marked_not_enforced) ... ok
+test_scenario_valid_plan_meets_credit_range (test_f5.TestF5Normal.test_scenario_valid_plan_meets_credit_range)
+Scenario 1: mandatory + desired electives fit the credit window. ... ok
+test_tuple_unavailable_slot_is_supported (test_f5.TestF5Normal.test_tuple_unavailable_slot_is_supported) ... ok
+test_unavailable_slot_excludes_course (test_f5.TestF5Normal.test_unavailable_slot_excludes_course) ... ok
+test_valid_preferences_have_no_errors (test_f5.TestF5Normal.test_valid_preferences_have_no_errors) ... ok
+test_candidate_clashing_with_enrolled_course_is_excluded (test_f7_enrolled.TestF7EnrolledCourses.test_candidate_clashing_with_enrolled_course_is_excluded) ... ok
+test_add_course_duplicate_id (test_management.TestF1Management.test_add_course_duplicate_id)
+【錯誤案例】課程代號重複，應拒絕新增 ... ok
+test_add_course_invalid_credits (test_management.TestF1Management.test_add_course_invalid_credits)
+【邊界/錯誤案例】學分必須為正整數（如 0 應被拒絕） ... ok
+test_add_course_normal (test_management.TestF1Management.test_add_course_normal)
+【正常案例】成功新增一門課程 ... ok
+test_remove_course_with_enrollment (test_management.TestF1Management.test_remove_course_with_enrollment)
+【錯誤/相依性案例】課程尚有學生選修時，禁止刪除 ... ok
+test_build_does_not_mutate_input (test_timetable.TestTimetable.test_build_does_not_mutate_input)
+【錯誤預防案例】產生課表不得修改傳入資料 ... ok
+test_course_meeting_several_times (test_timetable.TestTimetable.test_course_meeting_several_times)
+【正常案例】同一課程每週多次上課，所有時段皆顯示 ... ok
+test_cross_day_query (test_timetable.TestTimetable.test_cross_day_query)
+【正常案例】跨日查詢（星期一與星期三） ... ok
+test_duplicate_enrollment_counted_once (test_timetable.TestTimetable.test_duplicate_enrollment_counted_once)
+【邊界案例】重複選課紀錄只計算一次學分 ... ok
+test_empty_grid_is_12_by_7_and_rows_independent (test_timetable.TestTimetable.test_empty_grid_is_12_by_7_and_rows_independent)
+【正常案例】課表矩陣為 12 節次 x 7 天，且各列互不影響 ... ok
+test_free_run_reaching_last_period (test_timetable.TestTimetable.test_free_run_reaching_last_period)
+【邊界案例】空堂延伸到最後一節 c 仍須列出 ... ok
+test_get_cell_invalid (test_timetable.TestTimetable.test_get_cell_invalid)
+【錯誤案例】查詢不存在的星期或節次 ... ok
+test_get_cell_returns_course (test_timetable.TestTimetable.test_get_cell_returns_course)
+【正常案例】依星期與節次查詢 ... ok
+test_index_boundaries (test_timetable.TestTimetable.test_index_boundaries)
+【邊界案例】節次 1/c、星期 1/7 為合法邊界；超出範圍回傳 None ... ok
+test_invalid_free_slot_queries (test_timetable.TestTimetable.test_invalid_free_slot_queries)
+【錯誤案例】無效查詢條件 ... ok
+test_missing_course_and_conflict_reported (test_timetable.TestTimetable.test_missing_course_and_conflict_reported)
+【錯誤/衝突案例】課程不存在與時段衝突皆列出，且不覆蓋原課程 ... ok
+test_multiple_courses_same_day (test_timetable.TestTimetable.test_multiple_courses_same_day)
+【正常案例】同一天多門課程 ... ok
+test_student_without_enrollments (test_timetable.TestTimetable.test_student_without_enrollments)
+【邊界案例】學生沒有選課：課表全空、學分為 0 ... ok
+test_summary (test_timetable.TestTimetable.test_summary)
+【正常案例】每日節數、每週學分、空堂數 ... ok
+test_three_consecutive_free_periods (test_timetable.TestTimetable.test_three_consecutive_free_periods)
+【正常案例】查詢連續三節空堂 ... ok
+test_unknown_student (test_timetable.TestTimetable.test_unknown_student)
+【錯誤案例】學號不存在 ... ok
+
+----------------------------------------------------------------------
+Ran 236 tests in 0.746s
+
+OK

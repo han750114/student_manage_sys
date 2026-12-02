@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><body><h1 id="tdd-work-sheet-1-input-and-record-validation">TDD work sheet 1: input and record validation</h1>
+<p>Status: unassigned; personal execution not recorded.
+Member: <strong><em>_</em></strong><strong><em>  Actual date: </em></strong><strong><em>_</em></strong>  Reviewer: <strong><em>_</em></strong>___</p>
+<h2 id="scope-and-understanding">Scope and understanding</h2>
+<p>Own validation of identifier containers, course fields/slots, student limits,
+enrollment references/duplicates, preference keys, finite weights and limits.
+Read <code>_validate_courses</code>, <code>_validate_preferences</code>, <code>_validate_weights</code> and
+<code>validate_search_request</code> in modules/schedule_search.py. Explain why validation
+must finish before indexing, set construction or arithmetic.</p>
+<p>Cases: F7ValidationTests (9 methods). Prioritize wrong identifier containers,
+<code>[8, 'z']</code> slots, malformed enrollments, NaN/infinite weights and boolean limits.
+Use a normal valid request, boundary weekday 7/period c and invalid input that
+returns <code>ok=False</code> rather than raising an unexpected exception.</p>
+<h2 id="shared-reference-evidence">Shared reference evidence</h2>
+<p><a href="../iteration4-evidence/red-validation.txt">Validation Red</a>: 9 methods, 25 subtest
+failures and 5 errors. <a href="../iteration4-evidence/green-validation.txt">Validation Green</a>:
+10 methods passed, including the pre-existing enrollment regression.
+These are this session's AI-assisted outputs, not this member's personal work.</p>
+<h2 id="personal-requirement-test-red-green-refactor-regression">Personal Requirement -&gt; Test -&gt; Red -&gt; Green -&gt; Refactor -&gt; Regression</h2>
+<ul>
+<li>Requirement: describe the actual new requirement/remaining defect and expected error behavior.</li>
+<li>Test: test path/name, normal/boundary/error inputs and manually derived expected results.</li>
+<li>Red: exact command, date, version/hash, failing assertion and actual saved output path.</li>
+<li>Green: smallest actual change, function/lines, why it resolves that failure, command/output.</li>
+<li>Refactor: actual structural improvement and why behavior is preserved.</li>
+<li>Regression: affected command below, full-suite command and real output/counts.</li>
+</ul>
+<pre><code class="language-powershell">python -B -X utf8 -m unittest tests.test_f7.F7ValidationTests -v
+python -B -X utf8 -m unittest discover -s tests -v
+</code></pre>
+<h2 id="personal-explanation-and-review">Personal explanation and review</h2>
+<ul>
+<li>Input / Process / Output / Boundary or Error Case:</li>
+<li>Actual contribution versus AI/shared work:</li>
+<li>AI prompt, advice accepted/rejected, reason and verification:</li>
+<li>Reviewer findings, changes and retest:</li>
+<li>Personal reflection and unresolved issues:</li>
+</ul>
+<p>Current existing tests already pass. A rerun is regression evidence; a new
+personal TDD cycle requires a real unmet behavior, not deliberately broken code.</p></body>
