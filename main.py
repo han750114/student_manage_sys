@@ -251,14 +251,19 @@ def read_items(prompt):
     return [item.strip() for item in input(prompt).split(',') if item.strip()]
 
 
+def normalize_period(text):
+    """Normalize one period label the same way for every CLI prompt."""
+    return text.strip().lower()
+
+
 def read_slots():
     """Read and validate optional forbidden weekday/period pairs."""
     text = input('不可上課時段（例如 1:3,2:a；留空不限）：').strip()
     if not text:
         return []
     try:
-        slots = [[int(day), period.strip().lower()] for day, period in
-                 (part.strip().split(':') for part in text.split(','))]
+        slots = [[int(day), normalize_period(period)] for day, period in
+            (part.strip().split(':') for part in text.split(','))]
     except ValueError:
         raise ValueError('時段格式為 星期:節次，以逗號分隔。') from None
     if any(not 1 <= day <= 7 or period not in PERIODS for day, period in slots):
@@ -491,7 +496,7 @@ def schedule_search_menu(data):
             limits = read_credit_limits(allow_zero_min=True)
             forbidden = read_slots()
             preferred = read_items('偏好課程代號（逗號分隔；留空無）：')
-            early = read_items('視為早課的節次（逗號分隔；留空為 1）：') or ['1']
+            early = [normalize_period(p) for p in read_items('視為早課的節次（逗號分隔；留空為 1）：')] or ['1']            
             weights = read_search_weights()
             text = input('顯示前幾名（留空為 5；0 只顯示總數）：').strip()
             try:

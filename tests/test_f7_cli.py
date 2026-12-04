@@ -116,6 +116,13 @@ class F7CliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('可行課表總數：', result.stdout)
 
+    def test_uppercase_early_period_is_accepted_like_slot_input(self):
+        fields = self.fields()
+        fields[7] = 'A'
+        output = self.cli(['7', '1', *fields, '0', '0'])
+        self.assertNotIn('含有無效節次', output)
+        self.assertIn('可行課表總數：', output)
+
 
 if __name__ == '__main__':
     unittest.main()
